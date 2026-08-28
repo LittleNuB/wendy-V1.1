@@ -1,0 +1,2408 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Wendy——为外贸企业制定社媒策略，管理内容发布，持续跟进客户商机。" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>社媒运营 Wendy · OntoZ</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=wendy-v11-20260828-pages" />
+    <link rel="stylesheet" href="lucide-icons.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <noscript>
+      <p class="noscript-notice">此页面需要启用 JavaScript 才能使用导航和交互功能。</p>
+    </noscript>
+
+    <header class="mobile-app-bar" aria-label="移动端应用栏">
+      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="打开主导航" aria-controls="sidebar" aria-expanded="false">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <a class="mobile-brand" href="#lucas" aria-label="OntoZ 首页">OntoZ</a>
+      <span class="mobile-page-title" id="mobilePageTitle">专业建站 Lucas</span>
+    </header>
+    <button class="mobile-nav-scrim" id="mobileNavScrim" type="button" aria-label="关闭主导航" hidden></button>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <header class="sidebar-header">
+          <a class="brand" href="#lucas" aria-label="OntoZ 首页">OntoZ</a>
+          <button class="collapse-button" id="collapseButton" type="button" aria-label="收起导航" aria-controls="sidebarNavigation" aria-expanded="true">
+            <i data-lucide="panel-left-close" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <nav class="sidebar-nav" id="sidebarNavigation">
+          <section class="nav-section" aria-labelledby="workspace-label">
+            <h2 id="workspace-label">工作台</h2>
+            <a class="nav-item" href="#ontology"><i data-lucide="brain-circuit"></i><span>企业本体</span></a>
+            <a class="nav-item" href="#dashboard"><i data-lucide="chart-column-big"></i><span>数据看板</span></a>
+            <a class="nav-item" href="#customers"><i data-lucide="contact-round"></i><span>客户池</span></a>
+            <a class="nav-item" href="#lily/messages"><i data-lucide="inbox"></i><span>询盘消息</span></a>
+          </section>
+          <section class="nav-section" aria-labelledby="agents-label">
+            <h2 id="agents-label">智能体</h2>
+            <a class="nav-item" href="#zoe"><i data-lucide="user-round-search"></i><span>搜索开发 Zoe</span></a>
+            <a class="nav-item" href="#lily"><i data-lucide="handshake"></i><span>触达转化 Lily</span></a>
+            <a class="nav-item" href="#leo"><i data-lucide="briefcase-business"></i><span>展会助手 Leo</span></a>
+            <a class="nav-item active" href="#lucas" aria-current="page"><i data-lucide="monitor"></i><span>专业建站 Lucas</span></a>
+            <a class="nav-item" href="#john"><i data-lucide="chart-no-axes-combined"></i><span>24/7投流 John</span></a>
+            <a class="nav-item" href="#wendy"><i data-lucide="messages-square"></i><span>社媒运营 Wendy</span></a>
+          </section>
+        </nav>
+
+        <button class="account" type="button" aria-label="打开 John Smith 的账户菜单">
+          <img src="assets/avatar.png" alt="" />
+          <strong>John Smith</strong>
+          <i data-lucide="chevrons-up-down" aria-hidden="true"></i>
+        </button>
+      </aside>
+
+      <main class="lily-workspace" id="mainContent" tabindex="-1">
+        <div class="lily-home" id="lilyHome">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="date">2026年6月23日 星期二</p>
+            <h1 id="page-title">今天，从这些商机开始</h1>
+            <p class="intro">基于你的客户、市场与行业动态，已为你筛选出优先行动建议。</p>
+          </div>
+
+          <div class="hero-side">
+            <nav class="home-quick-links" aria-label="Lily快捷入口">
+              <button data-lily-page="lily/messages" type="button"><i data-lucide="messages-square"></i>询盘消息</button>
+              <button data-lily-page="lily/templates" type="button"><i data-lucide="message-square-text"></i>话术模板</button>
+              <button data-lily-page="lily/tasks" type="button"><i data-lucide="clipboard-list"></i>任务管理</button>
+            </nav>
+          </div>
+        </section>
+
+        <section class="strategy-panel" aria-labelledby="strategy-title">
+          <header class="strategy-header">
+            <h2 id="strategy-title">为你推荐的商机策略</h2>
+            <div class="scene-tabs" role="tablist" aria-label="商机场景">
+              <button class="scene-tab active" data-scene="news" role="tab" aria-selected="true">推荐策略</button>
+              <button class="scene-tab" id="showMyStrategyTab" type="button" role="tab" aria-selected="false">重点客户</button>
+            </div>
+          </header>
+          <div class="strategy-grid" id="strategyGrid" aria-live="polite"></div>
+          <footer class="strategy-footer">
+            <button id="nextStrategies" type="button">换一批 <i data-lucide="refresh-cw"></i></button>
+          </footer>
+        </section>
+
+        <section class="my-strategy-panel" id="myStrategyPanel" aria-labelledby="my-strategy-title" hidden>
+          <header class="my-strategy-header">
+            <h2 id="my-strategy-title">重点客户</h2>
+            <div class="scene-tabs" role="tablist" aria-label="策略视图">
+              <button class="scene-tab" id="showRecommendTab" type="button" role="tab" aria-selected="false">推荐策略</button>
+              <button class="scene-tab active" type="button" role="tab" aria-selected="true">重点客户</button>
+            </div>
+          </header>
+          <div class="my-strategy-list" id="myStrategyList"></div>
+        </section>
+
+        <section class="composer" aria-label="描述你的商机诉求">
+          <textarea id="opportunityInput" rows="2" maxlength="500" aria-label="描述你的商机诉求" placeholder="基于选中的策略，更详细的描述你的诉求"></textarea>
+          <div class="composer-actions">
+            <button class="send-button" id="sendButton" type="button"><i data-lucide="scan-search"></i>发现商机</button>
+          </div>
+        </section>
+        </div>
+
+        <section class="lily-agent" id="lilyAgent" aria-labelledby="agent-title" hidden>
+          <header class="agent-topbar">
+            <button class="agent-home" id="backFromAgent" type="button" aria-label="返回触达转化 Lily 首页">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>返回首页</span>
+            </button>
+            <h1 id="agent-title">Lily分析客户池精准生成策略</h1>
+            <button class="agent-panel-button" type="button" aria-label="收起右侧面板">
+              <i data-lucide="panel-right" aria-hidden="true"></i>
+            </button>
+          </header>
+
+          <div class="agent-thread" aria-live="polite">
+            <section class="thinking-card" id="thinkingCard" aria-labelledby="thinking-title">
+              <div class="thinking-rail" aria-hidden="true">
+                <i data-lucide="circle-check-big"></i>
+                <span></span>
+              </div>
+              <div class="thinking-content">
+                <button class="thinking-summary" id="toggleThinking" type="button" aria-expanded="true" aria-controls="thinkingSteps">
+                  <span id="thinking-title">Lily 正在扫描全部 372 家客户，为你生成触达转化策略</span>
+                  <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="thinking-steps" id="thinkingSteps"></div>
+              </div>
+            </section>
+
+            <section class="followup-card" id="followupCard" aria-labelledby="followup-title" hidden>
+              <h2 id="followup-title">检查到你的高质量客户有 172 家，线索数量较少，为了更好得提供策略</h2>
+              <button class="zoe-acquire-option active" id="zoeAcquireOption" type="button" aria-pressed="true">前往 Zoe 获客</button>
+              <label class="followup-answer">
+                <span>补充说明</span>
+                <input id="followupAnswerInput" type="text" placeholder="请输入你的答案" />
+              </label>
+              <div class="followup-actions">
+                <button class="followup-primary" id="confirmFollowup" type="button">下一步</button>
+                <button id="regenerateFollowup" type="button">忽略</button>
+              </div>
+            </section>
+
+            <section class="agent-strategies" id="agentStrategies" aria-label="Lily生成的策略卡片" hidden></section>
+          </div>
+
+          <section class="agent-composer" aria-label="继续描述你的营销诉求">
+            <div class="agent-composer-input-row">
+              <textarea id="agentPromptInput" rows="2" maxlength="500" aria-label="继续描述你的营销诉求" placeholder="基于选中的策略，更详细的描述你的诉求，例如：帮我找到最近有扩产计划的华东新能源企业，并分析合适的营销话术"></textarea>
+            </div>
+            <div class="agent-composer-actions">
+              <div>
+                <button type="button"><i data-lucide="paperclip"></i>添加资料</button>
+                <button type="button"><i data-lucide="sliders-horizontal"></i>高级筛选</button>
+              </div>
+              <button class="agent-send" id="agentPromptSend" type="button">发送 <i data-lucide="send"></i></button>
+            </div>
+          </section>
+
+          <section class="strategy-modal" id="marketingDrawer" role="dialog" aria-modal="true" aria-labelledby="marketing-title" aria-hidden="true" hidden>
+            <header class="marketing-header">
+              <div class="marketing-title-row">
+                <button id="closeMarketingDrawer" type="button" aria-label="返回触达转化 Lily">
+                  <i data-lucide="arrow-left" aria-hidden="true"></i>
+                  <span>返回</span>
+                </button>
+                <h2 id="marketing-title">「新品发布策略」触达任务</h2>
+              </div>
+              <div class="marketing-header-actions">
+                <button id="saveMarketingDraft" type="button">保存草稿</button>
+                <button class="confirm-marketing" id="confirmMarketing" type="button"><i data-lucide="send"></i>发布任务</button>
+              </div>
+            </header>
+
+            <div class="marketing-content">
+              <div class="modal-main-column">
+                <section class="sequence-panel" id="sequencePanel" aria-labelledby="sequence-title">
+                  <div class="sequence-task-heading">
+                    <h3 id="sequence-title">新品发布任务_0702</h3>
+                    <span id="sequenceFitScore">匹配度 96%</span>
+                  </div>
+
+                  <label class="sequence-field sequence-name" hidden>
+                    <span>Sequence 名称</span>
+                    <input id="sequenceName" type="text" value="高价值客户触达 sequence" />
+                  </label>
+
+                  <div class="sequence-select" data-select-root="rounds">
+                    <button class="sequence-select-trigger" id="sequenceRoundTrigger" type="button" aria-expanded="false" aria-haspopup="listbox">
+                      <span>邮件轮次</span>
+                      <strong id="sequenceRoundValue">3轮</strong>
+                      <i data-lucide="chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="sequence-dropdown" id="sequenceRoundMenu" role="listbox" aria-label="选择邮件轮次" hidden>
+                      <button type="button" role="option" data-step-count="1">1 轮</button>
+                      <button type="button" role="option" data-step-count="3" aria-selected="true">3 轮<i data-lucide="check" aria-hidden="true"></i></button>
+                      <button type="button" role="option" data-step-count="5">5 轮</button>
+                    </div>
+                    <select id="sequenceStepPreset" aria-label="选择默认邮件序列数量" hidden>
+                      <option value="1">1 封邮件</option>
+                      <option value="3" selected>3 封邮件</option>
+                      <option value="5">5 封邮件</option>
+                    </select>
+                  </div>
+
+                  <button id="addSequenceStep" type="button" hidden>添加步骤</button>
+                  <div class="sequence-steps" id="sequenceSteps"></div>
+                  <p id="mailBody" hidden></p>
+                  <p id="mailSubject" hidden></p>
+                  <span id="mailFitScore" hidden>匹配度 92%</span>
+                </section>
+              </div>
+
+              <aside class="modal-side-column">
+                <section class="sequence-rules-card" aria-labelledby="sequence-rules-title">
+                  <h3 id="sequence-rules-title" hidden>发送规则</h3>
+                  <label class="sequence-field">
+                    <span>发件人</span>
+                    <span class="sequence-control">
+                      <select id="sequenceSender">
+                        <option>12345678@qq.com</option>
+                        <option>John · john@ontoz.ai</option>
+                      </select>
+                      <i data-lucide="chevron-down" aria-hidden="true"></i>
+                    </span>
+                  </label>
+                  <label class="sequence-field">
+                    <span>接收邮箱</span>
+                    <span class="sequence-control">
+                      <select id="sequenceReceiver">
+                        <option>同发送邮箱</option>
+                        <option>客户联系人邮箱</option>
+                      </select>
+                      <i data-lucide="chevron-down" aria-hidden="true"></i>
+                    </span>
+                  </label>
+                  <label class="sequence-field">
+                    <span>邮件模版</span>
+                    <span class="sequence-control">
+                      <select id="sequenceTemplate">
+                        <option>新建模版</option>
+                        <option>首次开发信·观察破冰</option>
+                        <option>圣诞节营销模版</option>
+                        <option>展会营销系列</option>
+                        <option>自动开发客户</option>
+                      </select>
+                      <i data-lucide="chevron-down" aria-hidden="true"></i>
+                    </span>
+                  </label>
+                  <label class="auto-unlock">
+                    <input id="autoUnlockContacts" type="checkbox" />
+                    <span class="auto-unlock-switch" aria-hidden="true"></span>
+                    <span class="auto-unlock-copy">
+                      <strong>自动解锁</strong>
+                      <small>对于信息不全的客户自动补全联系人方式</small>
+                    </span>
+                  </label>
+                  <input id="deliveryStart" type="time" value="09:30" aria-label="允许发送开始时间" hidden />
+                  <input id="deliveryEnd" type="time" value="17:30" aria-label="允许发送结束时间" hidden />
+                </section>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <section class="lily-dashboard" id="lilyDashboard" aria-labelledby="dashboard-title" hidden>
+          <header class="dashboard-topbar">
+            <nav class="breadcrumb" aria-label="面包屑">
+              <button id="backToLily" type="button">触达转化 Lily</button>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span aria-current="page">数据看板</span>
+            </nav>
+            <div class="dashboard-heading">
+              <div>
+                <h1 id="dashboard-title">触达转化数据看板</h1>
+                <p>查看 Lily 创建的触达任务表现，识别高转化渠道并跟进关键商机。</p>
+              </div>
+              <div class="dashboard-toolbar" aria-label="看板时间范围">
+                <button class="date-range active" data-range="7" type="button">近 7 天</button>
+                <button class="date-range" data-range="30" type="button">近 30 天</button>
+                <button class="date-range" data-range="90" type="button">近 90 天</button>
+                <button class="export-dashboard" type="button"><i data-lucide="download"></i>导出</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="metric-grid" aria-label="核心转化指标">
+            <article class="metric-card">
+              <div class="metric-icon indigo"><i data-lucide="send"></i></div>
+              <span>累计触达</span><strong data-metric="reach">12,480</strong>
+              <p><b>↑ 18.6%</b> 较上一周期</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon blue"><i data-lucide="mail-check"></i></div>
+              <span>有效送达</span><strong data-metric="delivered">11,806</strong>
+              <p><b>94.6%</b> 平均送达率</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon amber"><i data-lucide="mouse-pointer-click"></i></div>
+              <span>客户互动</span><strong data-metric="engaged">3,284</strong>
+              <p><b>27.8%</b> 互动率</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon green"><i data-lucide="badge-dollar-sign"></i></div>
+              <span>产生商机</span><strong data-metric="opportunities">426</strong>
+              <p><b>13.0%</b> 互动转商机</p>
+            </article>
+          </div>
+
+          <div class="insight-grid">
+            <article class="dashboard-card trend-panel">
+              <header><div><h2>触达与转化趋势</h2><p>近 7 天每日触达人数与产生商机数</p></div><span class="chart-legend"><i></i>触达人数 <i></i>产生商机</span></header>
+              <div class="trend-chart" role="img" aria-label="近 7 天触达人数逐步上升，6月22日达到峰值">
+                <div class="chart-y"><span>2,000</span><span>1,500</span><span>1,000</span><span>500</span><span>0</span></div>
+                <svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="reachFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
+                  <g class="chart-grid"><line x1="0" y1="10" x2="700" y2="10"/><line x1="0" y1="57" x2="700" y2="57"/><line x1="0" y1="104" x2="700" y2="104"/><line x1="0" y1="151" x2="700" y2="151"/><line x1="0" y1="198" x2="700" y2="198"/></g>
+                  <path class="chart-area" d="M0 165 L116 145 L233 132 L350 92 L466 108 L583 52 L700 70 L700 210 L0 210 Z"/>
+                  <polyline class="reach-line" points="0,165 116,145 233,132 350,92 466,108 583,52 700,70"/>
+                  <polyline class="opportunity-line" points="0,188 116,180 233,183 350,165 466,172 583,151 700,158"/>
+                </svg>
+                <div class="chart-x"><span>6月17日</span><span>6月18日</span><span>6月19日</span><span>6月20日</span><span>6月21日</span><span>6月22日</span><span>6月23日</span></div>
+              </div>
+            </article>
+
+            <article class="dashboard-card channel-panel">
+              <header><div><h2>渠道表现</h2><p>按产生商机贡献排序</p></div><button type="button" aria-label="查看更多渠道"><i data-lucide="ellipsis"></i></button></header>
+              <div class="channel-list">
+                <div class="channel-row"><div><span class="channel-dot wecom"></span><strong>企业微信</strong><small>送达率 98.2%</small></div><b>42%</b><span class="channel-bar"><i style="width:42%"></i></span></div>
+                <div class="channel-row"><div><span class="channel-dot email"></span><strong>邮件</strong><small>送达率 92.8%</small></div><b>31%</b><span class="channel-bar"><i style="width:31%"></i></span></div>
+                <div class="channel-row"><div><span class="channel-dot sms"></span><strong>短信</strong><small>送达率 96.4%</small></div><b>18%</b><span class="channel-bar"><i style="width:18%"></i></span></div>
+                <div class="channel-row"><div><span class="channel-dot linkedin"></span><strong>LinkedIn</strong><small>送达率 88.6%</small></div><b>9%</b><span class="channel-bar"><i style="width:9%"></i></span></div>
+              </div>
+            </article>
+          </div>
+
+          <section class="dashboard-card task-panel" aria-labelledby="task-title">
+            <header class="task-header">
+              <div><h2 id="task-title">触达任务</h2><p>共 18 个任务，5 个正在执行</p></div>
+              <div class="task-controls">
+                <label class="task-search"><i data-lucide="search"></i><input id="taskSearch" type="search" aria-label="搜索触达任务" placeholder="搜索任务" /></label>
+                <div class="task-tabs" role="group" aria-label="任务状态筛选">
+                  <button class="active" data-status="all" type="button">全部</button>
+                  <button data-status="running" type="button">进行中</button>
+                  <button data-status="completed" type="button">已完成</button>
+                </div>
+              </div>
+            </header>
+            <div class="task-table-wrap">
+              <table class="task-table">
+                <thead><tr><th>任务名称</th><th>目标人群</th><th>渠道</th><th>触达/互动</th><th>商机</th><th>状态</th><th>更新时间</th><th></th></tr></thead>
+                <tbody id="taskTableBody">
+                  <tr data-status="running"><td><strong>华东新能源扩产客户触达</strong><small>由新闻热点策略创建</small></td><td>1,280 人</td><td><span class="channel-tag">企业微信</span></td><td>1,124 / 386</td><td><b>58</b></td><td><span class="status running">进行中</span></td><td>10 分钟前</td><td><button class="task-detail" type="button">查看</button></td></tr>
+                  <tr data-status="completed"><td><strong>沉默高价值客户唤醒</strong><small>由老客维护策略创建</small></td><td>846 人</td><td><span class="channel-tag">邮件</span></td><td>792 / 241</td><td><b>37</b></td><td><span class="status completed">已完成</span></td><td>昨天 18:42</td><td><button class="task-detail" type="button">查看</button></td></tr>
+                  <tr data-status="running"><td><strong>欧盟碳关税合规服务推广</strong><small>由政策热点策略创建</small></td><td>620 人</td><td><span class="channel-tag">邮件 + 短信</span></td><td>574 / 198</td><td><b>29</b></td><td><span class="status running">进行中</span></td><td>今天 09:16</td><td><button class="task-detail" type="button">查看</button></td></tr>
+                  <tr data-status="completed"><td><strong>东南亚储能渠道招募</strong><small>由市场机会策略创建</small></td><td>438 人</td><td><span class="channel-tag">LinkedIn</span></td><td>388 / 104</td><td><b>16</b></td><td><span class="status completed">已完成</span></td><td>6月21日</td><td><button class="task-detail" type="button">查看</button></td></tr>
+                  <tr data-status="running"><td><strong>供应商认证窗口期拓客</strong><small>由新客商机策略创建</small></td><td>316 人</td><td><span class="channel-tag">企业微信</span></td><td>287 / 96</td><td><b>14</b></td><td><span class="status running">进行中</span></td><td>6月20日</td><td><button class="task-detail" type="button">查看</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="task-empty" id="taskEmpty" hidden>没有找到匹配的任务</p>
+          </section>
+        </section>
+
+        <section class="lily-secondary inquiry-page" id="lilyInquiryPage" aria-label="询盘消息" hidden>
+          <div class="inquiry-workbench">
+            <aside class="inquiry-list" aria-labelledby="inquiry-list-title">
+              <header class="inquiry-list-header">
+                <div class="inquiry-list-title-row">
+                  <div>
+                    <h2 id="inquiry-list-title">全部会话</h2>
+                    <span id="inquiryListCount">0 个会话</span>
+                  </div>
+                  <div class="inquiry-status-tabs" role="tablist" aria-label="会话状态">
+                    <button class="active" data-inquiry-status="all" type="button" role="tab" aria-selected="true">全部</button>
+                    <button data-inquiry-status="unread" type="button" role="tab" aria-selected="false">未读</button>
+                  </div>
+                </div>
+                <label class="inquiry-search">
+                  <i data-lucide="search" aria-hidden="true"></i>
+                  <input id="inquirySearchInput" type="search" autocomplete="off" placeholder="搜索客户、公司或消息" aria-label="搜索询盘消息" />
+                </label>
+                <div class="inquiry-channel-filters" role="group" aria-label="按渠道筛选">
+                  <button class="active" data-inquiry-channel="all" type="button" aria-pressed="true">全部</button>
+                  <button data-inquiry-channel="email" type="button" aria-pressed="false"><i data-lucide="mail"></i>邮件</button>
+                  <button data-inquiry-channel="whatsapp" type="button" aria-pressed="false"><i data-lucide="message-circle"></i>WhatsApp</button>
+                  <button data-inquiry-channel="linkedin" type="button" aria-pressed="false"><i data-lucide="briefcase-business"></i>LinkedIn</button>
+                </div>
+              </header>
+              <div class="inquiry-conversation-list" id="inquiryConversationList" role="listbox" aria-label="会话列表"></div>
+              <p class="inquiry-empty" id="inquiryEmpty" hidden><i data-lucide="search-x"></i><strong>没有找到会话</strong><span>试试清除搜索或切换筛选条件</span></p>
+            </aside>
+
+            <article class="inquiry-chat" id="inquiryChat" aria-labelledby="inquiryChatName">
+              <header class="inquiry-chat-header">
+                <button class="inquiry-mobile-back" id="inquiryMobileBack" type="button" aria-label="返回会话列表"><i data-lucide="arrow-left"></i></button>
+                <span class="inquiry-avatar" id="inquiryChatAvatar">C</span>
+                <div class="inquiry-chat-person">
+                  <h2 id="inquiryChatName">Chris</h2>
+                  <p id="inquiryChatIdentity"></p>
+                </div>
+                <span class="inquiry-channel-pill" id="inquiryChatChannel"></span>
+              </header>
+
+              <div class="inquiry-thread-context" id="inquiryThreadContext" hidden>
+                <span>邮件主题</span>
+                <strong id="inquiryThreadSubject"></strong>
+              </div>
+
+              <div class="chat-thread" id="inquiryChatThread" role="log" aria-live="polite" aria-label="会话消息"></div>
+
+              <footer class="inquiry-composer" id="inquiryComposer">
+                <div class="inquiry-ai-panel" id="inquiryAiPanel" aria-live="polite" hidden>
+                  <header>
+                    <div><span><i data-lucide="sparkles"></i></span><p><strong>AI 润色</strong><small>优化表达，不改变你的核心意思</small></p></div>
+                    <button id="inquiryAiClose" type="button" aria-label="关闭 AI 润色"><i data-lucide="x"></i></button>
+                  </header>
+                  <div class="inquiry-ai-tones" role="radiogroup" aria-label="选择润色语气">
+                    <button class="active" data-inquiry-tone="professional" type="button" role="radio" aria-checked="true">专业</button>
+                    <button data-inquiry-tone="friendly" type="button" role="radio" aria-checked="false">友好</button>
+                    <button data-inquiry-tone="concise" type="button" role="radio" aria-checked="false">简洁</button>
+                  </div>
+                  <div class="inquiry-ai-result" id="inquiryAiResult">
+                    <div class="inquiry-ai-loading" id="inquiryAiLoading"><i data-lucide="loader-circle"></i>正在优化回复…</div>
+                    <p id="inquiryAiText" hidden></p>
+                  </div>
+                  <footer id="inquiryAiActions" hidden>
+                    <button id="inquiryAiKeep" type="button">保留原文</button>
+                    <button id="inquiryAiRegenerate" type="button"><i data-lucide="refresh-cw"></i>重新生成</button>
+                    <button class="primary" id="inquiryAiApply" type="button"><i data-lucide="check"></i>替换草稿</button>
+                  </footer>
+                </div>
+
+                <p class="inquiry-reply-context" id="inquiryReplyContext"></p>
+                <div class="inquiry-attachment-list" id="inquiryAttachmentList" aria-label="待发送附件" hidden></div>
+                <textarea id="inquiryReplyInput" rows="3" maxlength="3000" aria-label="回复询盘消息" placeholder="输入回复内容"></textarea>
+                <div class="inquiry-composer-toolbar">
+                  <div>
+                    <input id="inquiryFileInput" type="file" multiple hidden />
+                    <button id="inquiryAttachButton" type="button"><i data-lucide="paperclip"></i>添加附件</button>
+                    <button class="inquiry-ai-trigger" id="inquiryAiTrigger" type="button" disabled><i data-lucide="sparkles"></i>AI 润色</button>
+                  </div>
+                  <div>
+                    <span id="inquiryCharacterCount">0 / 3000</span>
+                    <button class="send-reply" id="inquirySendReply" type="button" disabled>发送 <i data-lucide="send"></i></button>
+                  </div>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <section class="lily-secondary templates-page" id="lilyTemplatesPage" aria-labelledby="templates-title" hidden>
+          <nav class="lily-breadcrumb" aria-label="面包屑">
+            <button class="back-to-lily" type="button">触达转化Lily</button>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+            <span aria-current="page" id="templates-title">话术模板</span>
+          </nav>
+
+          <div class="template-tabs compact-tabs" role="tablist" aria-label="话术模板类型">
+            <button class="active" type="button" role="tab" aria-selected="true">单轮邮件</button>
+            <button type="button" role="tab" aria-selected="false">多轮邮件</button>
+          </div>
+
+          <div class="template-grid" aria-label="邮件模板列表">
+            <button class="template-card new-template" type="button"><i data-lucide="plus"></i><span>新建邮件</span></button>
+            <article class="template-card featured"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>首次开发信·观察破冰型</h2><span>行业专家</span></header><p>单轮首次开发信·观察破冰</p></article>
+            <article class="template-card featured"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>首次开发信·观察破冰型</h2><span>行业专家</span></header><p>单轮首次开发信·观察破冰</p></article>
+            <article class="template-card"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>自定义模板</h2></header><p>2024-12-23 14:39:44</p></article>
+            <article class="template-card"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>自定义模板</h2></header><p>2024-12-23 14:39:44</p></article>
+            <article class="template-card"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>自定义模板</h2></header><p>2024-12-23 14:39:44</p></article>
+            <article class="template-card"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>自定义模板</h2></header><p>2024-12-23 14:39:44</p></article>
+            <article class="template-card"><button class="template-more" type="button" aria-label="更多操作"><i data-lucide="more-vertical"></i></button><header><h2>自定义模板</h2></header><p>2024-12-23 14:39:44</p></article>
+          </div>
+        </section>
+
+        <section class="lily-secondary marketing-tasks-page" id="lilyTasksPage" aria-labelledby="lily-tasks-title" hidden>
+          <nav class="lily-breadcrumb" aria-label="面包屑">
+            <button class="back-to-lily" type="button">触达转化Lily</button>
+            <i data-lucide="chevron-right" aria-hidden="true"></i>
+            <span aria-current="page" id="lily-tasks-title">任务管理</span>
+          </nav>
+
+          <div class="task-summary-row" aria-label="任务状态概览">
+            <article><span>进行中</span><strong>23</strong></article>
+            <article><span>已完成</span><strong>23</strong></article>
+            <article><span>已停止</span><strong>23</strong></article>
+          </div>
+
+          <div class="lily-task-list">
+            <article class="lily-task-card" data-secondary-task-status="running">
+              <header><h2>新品发布策略任务</h2><span class="task-badge running">策略触达</span></header>
+              <div class="task-stat-row">
+                <div><strong>8</strong><span>持续天数</span></div>
+                <div><strong>小小</strong><span>发起人</span></div>
+                <div><strong>727</strong><span>已触达公司</span></div>
+                <div><strong>1328</strong><span>已触达联系人</span></div>
+              </div>
+              <footer><span>触达客群</span><b>Filter 1</b><b>Filter 2</b><b>Filter 3</b><b>Filter 4</b><b>Filter 5</b><span>触达模版</span><button type="button">新客触达标准模版</button><button class="open-task-template" type="button" aria-label="打开模板"><i data-lucide="arrow-up-right"></i></button></footer>
+            </article>
+          </div>
+        </section>
+
+        <section class="john-page" id="johnPage" aria-labelledby="john-title" hidden>
+          <header class="john-hero">
+            <div class="john-hero-copy">
+              <p class="john-kicker">24/7 投流 John</p>
+              <h1 id="john-title">John 让投流增长保持在线</h1>
+              <p>实时分析广告、国家、渠道、人群和关键词表现，帮你发现预算机会、异常波动和下一步优化动作。</p>
+            </div>
+            <div class="john-entry-actions" aria-label="John 功能入口">
+              <button class="john-entry-primary" type="button" data-john-create-flow data-john-flow-mode="existing">
+                <i data-lucide="wand-sparkles"></i>
+                <span>新建广告</span>
+              </button>
+              <button type="button" data-john-entry="广告管理">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>广告系列管理</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="john-metric-grid" aria-label="广告核心指标">
+            <article class="john-metric-card">
+              <span>总费用</span>
+              <strong data-john-metric="cost">$4,842</strong>
+              <p><i data-lucide="album"></i><b>全部 Campaign 累计</b></p>
+            </article>
+            <article class="john-metric-card">
+              <span>总展示数</span>
+              <strong data-john-metric="impressions">37,106</strong>
+              <p><i data-lucide="eye"></i><b>Impressions 展示量</b></p>
+            </article>
+            <article class="john-metric-card">
+              <span>总点击数</span>
+              <strong data-john-metric="clicks">2,290</strong>
+              <p><i data-lucide="mouse-pointer-click"></i><b data-john-metric-detail="ctr">点击率 10.3%</b></p>
+            </article>
+            <article class="john-metric-card">
+              <span>总转化次数</span>
+              <strong data-john-metric="conversions">229</strong>
+              <p><i data-lucide="target"></i><b data-john-metric-detail="conversion-rate">转化率 5.2%</b></p>
+            </article>
+          </div>
+
+          <section class="john-card john-dashboard-table-card" aria-labelledby="john-campaign-performance-title">
+            <header>
+              <h2 id="john-campaign-performance-title">Campaign 数据明细</h2>
+              <nav class="john-table-pagination" aria-label="Campaign 数据分页">
+                <button type="button" aria-label="上一页"><i data-lucide="chevron-left"></i></button>
+                <button type="button">1</button>
+                <button class="active" type="button" aria-current="page">2</button>
+                <button type="button">3</button>
+                <span aria-hidden="true">···</span>
+                <button type="button" aria-label="下一页"><i data-lucide="chevron-right"></i></button>
+              </nav>
+            </header>
+            <div class="john-dashboard-table-wrap">
+              <table class="john-dashboard-table">
+                <colgroup><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /><col /></colgroup>
+                <thead><tr><th>广告系列</th><th>产品线</th><th>投放国家</th><th>广告预算</th><th>费用</th><th>展示数</th><th>点击数</th><th>点击率</th><th>点击单价</th><th>转化次数</th><th>转化率</th><th>每次转化费用</th></tr></thead>
+                <tbody id="johnDashboardCampaignRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="john-card john-performance-card" aria-labelledby="john-performance-title">
+            <header>
+              <h2 id="john-performance-title">投放效果看板</h2>
+              <div class="john-performance-controls">
+                <label class="john-metric-select">
+                  <span class="sr-only">选择投放效果指标</span>
+                  <select id="johnDashboardMetricSelect" aria-label="选择投放效果指标">
+                    <option value="impressions">展示次数</option>
+                    <option value="clicks">点击次数</option>
+                    <option value="cost">费用</option>
+                    <option value="conversions">转化次数</option>
+                  </select>
+                  <i data-lucide="chevron-down" aria-hidden="true"></i>
+                </label>
+                <div class="john-range-tabs" role="tablist" aria-label="投放效果时间范围">
+                  <button type="button" role="tab" data-john-range="7">近 7 天</button>
+                  <button class="active" type="button" role="tab" data-john-range="14">近 14 天</button>
+                  <button type="button" role="tab" data-john-range="30">近 30 天</button>
+                </div>
+              </div>
+            </header>
+            <div class="john-performance-chart" id="johnPerformanceChart" role="img" aria-label="Campaign 投放效果趋势图"></div>
+            <div class="john-performance-legend" id="johnPerformanceLegend" aria-label="Campaign 图例"></div>
+          </section>
+
+          <section class="john-card john-insight-card john-dashboard-insight" aria-labelledby="john-insight-title">
+            <header>
+              <div>
+                <h2 id="john-insight-title">John 的优化建议</h2>
+                <p>基于 Campaign 的预算、点击率和转化效率生成可执行建议。</p>
+              </div>
+            </header>
+            <div class="john-insight-list" id="johnInsightList">
+              <article data-john-suggestion="budget-us"><span class="john-insight-icon"><i data-lucide="circle-dollar-sign"></i></span><div><strong>US 预算还可上调 12%</strong><span>CPA 低于均值 $3.8，且过去 3 天转化稳定。</span></div><div class="john-insight-actions"><button type="button" data-john-suggestion-action="ignore">忽略</button><button type="button" data-john-suggestion-action="accept">采纳 <i data-lucide="arrow-right"></i></button></div></article>
+              <article data-john-suggestion="budget-us-secondary"><span class="john-insight-icon"><i data-lucide="circle-dollar-sign"></i></span><div><strong>US 预算还可上调 12%</strong><span>CPA 低于均值 $3.8，且过去 3 天转化稳定。</span></div><div class="john-insight-actions"><button type="button" data-john-suggestion-action="ignore">忽略</button><button type="button" data-john-suggestion-action="accept">采纳 <i data-lucide="arrow-right"></i></button></div></article>
+              <article data-john-suggestion="budget-us-tertiary"><span class="john-insight-icon"><i data-lucide="circle-dollar-sign"></i></span><div><strong>US 预算还可上调 12%</strong><span>CPA 低于均值 $3.8，且过去 3 天转化稳定。</span></div><div class="john-insight-actions"><button type="button" data-john-suggestion-action="ignore">忽略</button><button type="button" data-john-suggestion-action="accept">采纳 <i data-lucide="arrow-right"></i></button></div></article>
+            </div>
+          </section>
+
+        </section>
+
+        <section class="john-manage-page john-ads-page" id="johnAdsPage" aria-labelledby="john-ads-title" hidden>
+          <header class="john-manage-hero">
+            <button class="john-back" type="button" data-john-back><i data-lucide="arrow-left"></i>返回 John</button>
+            <div class="john-manage-title-row">
+              <div>
+                <h1 id="john-ads-title">广告投放管理</h1>
+                <p>广告系列负责投放范围、预算与排期；每个广告都必须归属于一个广告系列。</p>
+              </div>
+              <div class="john-manage-actions">
+                <button class="john-create-button john-create-button-secondary" type="button" data-john-create-flow data-john-flow-mode="existing"><i data-lucide="badge-plus"></i>新建广告</button>
+                <button class="john-create-button" type="button" data-john-create-flow data-john-flow-mode="new"><i data-lucide="circle-plus"></i>新建广告系列及广告</button>
+              </div>
+            </div>
+          </header>
+
+          <nav class="john-management-tabs" aria-label="广告投放管理分类">
+            <button class="active" type="button" data-john-management-tab="campaigns" aria-selected="true"><i data-lucide="folders"></i>广告系列管理 <span id="johnCampaignTabCount">0</span></button>
+            <button type="button" data-john-management-tab="ads" aria-selected="false"><i data-lucide="rectangle-ellipsis"></i>广告管理 <span id="johnAdTabCount">0</span></button>
+          </nav>
+
+          <section data-john-management-panel="campaigns">
+            <div class="john-campaign-summary" aria-label="广告系列概览">
+              <article><span>广告系列总数</span><strong id="johnCampaignTotal">0</strong></article>
+              <article><span>投放中</span><strong id="johnCampaignEnabled">0</strong></article>
+              <article><span>待完善 / 已暂停</span><strong id="johnCampaignPaused">0</strong></article>
+            </div>
+            <div class="john-ad-products" id="johnCampaignGroups" aria-live="polite"></div>
+          </section>
+
+          <section data-john-management-panel="ads" hidden>
+            <div class="john-ad-filterbar">
+              <label><span>所属广告系列</span><select id="johnAdCampaignFilter"><option value="all">全部广告系列</option></select></label>
+              <label><span>状态</span><select id="johnAdStatusFilter"><option value="all">全部状态</option><option value="enabled">已启用</option><option value="paused">已暂停</option></select></label>
+              <p id="johnAdResultCount">共 0 个广告</p>
+            </div>
+            <div class="john-ad-products" id="johnAdList" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <section class="john-create-flow" id="johnCreateFlowPage" aria-labelledby="john-flow-title" hidden>
+          <header class="john-flow-topbar">
+            <button type="button" data-john-flow-exit aria-label="返回 John"><i data-lucide="arrow-left"></i><span>返回</span></button>
+            <h1 id="john-flow-title">John 正在为您创建广告</h1>
+            <button type="button" data-john-flow-reset aria-label="重新开始"><i data-lucide="refresh-cw"></i><span>重新开始</span></button>
+          </header>
+
+          <div class="john-flow-shell">
+            <main class="john-flow-thread" aria-live="polite">
+              <section class="john-flow-step" id="johnFlowCampaignStep" data-john-flow-step="campaign">
+                <article class="john-flow-card john-flow-mode-card">
+                  <header><div><h2>选择投放到哪个广告系列</h2><p>可以复用已有系列，也可以从零配置新的投放范围</p></div></header>
+                  <div class="john-flow-mode-grid" role="radiogroup" aria-label="选择广告系列来源">
+                    <button type="button" role="radio" aria-checked="false" data-john-flow-mode="existing"><span><i data-lucide="folders"></i></span><div><strong>从已有广告系列开始</strong><small>复用已有范围、预算和系列关键词</small></div><i data-lucide="check"></i></button>
+                    <button type="button" role="radio" aria-checked="false" data-john-flow-mode="new"><span><i data-lucide="folder-plus"></i></span><div><strong>新建广告系列</strong><small>配置投放范围，并让 John 生成关键词</small></div><i data-lucide="check"></i></button>
+                  </div>
+                </article>
+
+                <article class="john-flow-card john-flow-existing-card" id="johnFlowExistingPanel" hidden>
+                  <header><div><h2>选择一个广告系列</h2><p>广告将继承该系列的域名、国家、预算和关键词</p></div></header>
+                  <div class="john-flow-campaign-list" id="johnFlowCampaignList"></div>
+                  <p class="john-flow-error" id="johnFlowExistingError" role="alert" hidden></p>
+                  <footer><button class="john-flow-primary" id="johnFlowUseCampaign" type="button">使用此广告系列</button></footer>
+                </article>
+
+                <article class="john-flow-card john-flow-new-card" id="johnFlowNewPanel" hidden>
+                  <header><div><h2>设置投放信息</h2><p>John 会根据这里的业务上下文生成系列级关键词</p></div></header>
+                  <div class="john-flow-form-grid">
+                    <label class="john-flow-field"><span>广告系列名称</span><input id="johnFlowCampaignName" type="text" maxlength="80" placeholder="请输入" /></label>
+                    <label class="john-flow-field"><span>独立站域名</span><input id="johnFlowDomain" type="url" placeholder="请输入，例如：www.baixyn.com" autocomplete="url" /></label>
+                    <fieldset class="john-flow-country-field">
+                      <legend>投放国家</legend>
+                      <div class="john-flow-country-select" id="johnFlowCountrySelect">
+                        <button class="john-flow-country-trigger" id="johnFlowCountryTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="johnFlowCountryMenu">
+                          <span id="johnFlowCountryValue">请选择</span><i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="john-flow-country-menu" id="johnFlowCountryMenu" role="listbox" aria-label="选择投放国家" aria-multiselectable="true" hidden>
+                          <div id="johnFlowCountryGrid"></div>
+                          <footer><span id="johnFlowCountryCount">尚未选择</span><button type="button" data-john-flow-country-done>完成</button></footer>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <label class="john-flow-field"><span>产品线（可选）</span><select id="johnFlowProductLine"><option value="">全部产品</option><option>Solar Energy Storage</option><option>Commercial Battery</option><option>Home Battery</option><option>OEM Services</option></select></label>
+                  </div>
+                  <p class="john-flow-error" id="johnFlowCampaignError" role="alert" hidden></p>
+                  <footer><span id="johnFlowKeywordStaleNote" hidden>投放设置已变化，需要重新生成关键词。</span><button class="john-flow-primary" id="johnFlowStartKeywords" type="button"><i data-lucide="sparkles"></i>分析网站并生成关键词</button></footer>
+                </article>
+              </section>
+
+              <section class="john-flow-step" id="johnFlowKeywordStep" data-john-flow-step="keywords" hidden>
+                <div class="john-flow-agent-line"><span><i data-lucide="sparkles"></i></span><div><strong>我来分析网站并组织系列关键词</strong><p>我会持续展示分析依据，识别 B2B 采购意图，并把低价值流量整理为否定词。</p></div></div>
+                <article class="john-flow-card john-flow-keyword-card">
+                  <header><div><h2>这是我为广告系列整理的关键词</h2><p>同一系列下的所有广告都会共享这组关键词与否定词。</p></div><button class="john-flow-secondary" id="johnFlowRegenerateKeywords" type="button"><i data-lucide="refresh-cw"></i>重新生成</button></header>
+                  <div id="johnFlowKeywordWorkspace" aria-live="polite"></div>
+                  <p class="john-flow-error" id="johnFlowKeywordError" role="alert" hidden></p>
+                  <footer><button class="john-flow-secondary" type="button" data-john-flow-back="campaign"><i data-lucide="arrow-up"></i>修改投放设置</button><button class="john-flow-primary" id="johnFlowConfirmCampaign" type="button">确认广告系列并继续<i data-lucide="arrow-right"></i></button></footer>
+                </article>
+              </section>
+
+              <section class="john-flow-step" id="johnFlowScheduleStep" data-john-flow-step="schedule" hidden>
+                <article class="john-flow-card john-flow-schedule-card">
+                  <header><div><h2>设置投放排期和预算</h2><p>设置广告投放日期、时段与每日预算，灵活控制投放节奏和成本</p></div></header>
+                  <div class="john-flow-schedule-grid">
+                    <label class="john-flow-schedule-field"><span>开始日期</span><input id="johnFlowScheduleStartDate" type="date" /></label>
+                    <label class="john-flow-schedule-field"><span>结束日期（可选）</span><input id="johnFlowScheduleEndDate" type="date" /></label>
+                    <label class="john-flow-schedule-field john-flow-schedule-budget"><span>日预算</span><span class="john-flow-money-input"><b>$</b><input id="johnFlowScheduleBudget" type="number" min="1" step="1" inputmode="decimal" aria-describedby="johnFlowScheduleBudgetHint" /></span><small id="johnFlowScheduleBudgetHint">每日广告预算，最小值为 1，单位为美元</small></label>
+                  </div>
+                  <p class="john-flow-error" id="johnFlowScheduleError" role="alert" hidden></p>
+                  <footer><button class="john-flow-primary" id="johnFlowConfirmSchedule" type="button">确认创建广告系列</button></footer>
+                </article>
+              </section>
+
+              <section class="john-flow-step" id="johnFlowAdStep" data-john-flow-step="ad" hidden>
+                <div class="john-flow-agent-line"><span><i data-lucide="badge-plus"></i></span><div><strong>广告系列已就绪，开始创建广告</strong><p id="johnFlowAdContextCopy">广告会继承已确认的系列设置和关键词。</p></div></div>
+                <div class="john-flow-ad-layout">
+                  <article class="john-flow-card john-flow-ad-card">
+                    <header><div><h2>接下来我们来创建广告</h2><p>填写广告名称后生成广告素材。</p></div></header>
+                    <div class="john-flow-parent-summary" id="johnFlowAdParentSummary"></div>
+                    <label class="john-flow-field john-flow-field-wide"><span>广告名称</span><input id="johnFlowAdName" type="text" maxlength="80" placeholder="请输入" /></label>
+                    <button class="john-flow-generate-ad" id="johnFlowGenerateAd" type="button"><i data-lucide="sparkles"></i><span>生成广告素材</span></button>
+                    <p class="john-flow-error" id="johnFlowAdError" role="alert" hidden></p>
+                  </article>
+
+                  <div class="john-flow-ad-thinking" id="johnFlowAdThinking" aria-live="polite" hidden></div>
+
+                  <section class="john-flow-ad-result" id="johnFlowAdResult" hidden>
+                    <div class="john-flow-ad-complete-note"><i data-lucide="circle-check"></i><span>John 已生成广告素材对应的标题、描述和站内链接</span><i data-lucide="chevron-right"></i></div>
+                    <div class="john-flow-ad-assets" id="johnFlowAdAssets" hidden>
+                      <section class="john-flow-asset-section"><header><div><h3>广告标题</h3><p>John 已根据您网站的卖点写好了英文标题，也可以直接修改或补充。至少保留 1 条，每条不超过 30 个英文字符</p></div></header><div id="johnFlowHeadlineFields"></div><button class="john-flow-asset-add" type="button" data-john-flow-add-asset="headline"><i data-lucide="circle-plus"></i>添加标题</button></section>
+                      <section class="john-flow-asset-section"><header><div><h3>广告描述</h3><p>描述会显示在广告标题下方，向买家进一步介绍您的产品和服务</p></div></header><div id="johnFlowDescriptionFields"></div><button class="john-flow-asset-add" type="button" data-john-flow-add-asset="description"><i data-lucide="circle-plus"></i>添加描述</button></section>
+                      <section class="john-flow-asset-section"><header><div><h3>站内链接</h3><p>添加站内链接，引导用户快速访问网站中的重要页面</p></div></header><div class="john-flow-sitelinks" id="johnFlowSitelinkFields"></div><button class="john-flow-asset-add" type="button" data-john-flow-add-sitelink><i data-lucide="circle-plus"></i>添加站内链接</button></section>
+                    </div>
+                    <footer><button class="john-flow-primary" id="johnFlowCreateAd" type="button" disabled>创建并使用广告<i data-lucide="arrow-right"></i></button></footer>
+                  </section>
+
+                  <aside class="john-flow-preview" aria-label="Google 搜索广告实时预览">
+                    <header><div><span>实时预览</span><strong>Google 搜索广告</strong></div><button id="johnFlowPreviewToggle" type="button" aria-expanded="true" aria-label="关闭广告预览"><i data-lucide="x"></i></button></header>
+                    <article>
+                      <div class="john-flow-preview-content">
+                        <div class="john-preview-brand"><span>OZ</span><div><strong id="johnFlowPreviewBrand">Your Company</strong><small id="johnFlowPreviewUrl">https://yourcompany.com</small></div><b>⋮</b></div>
+                        <p class="john-preview-sponsored">赞助商广告</p>
+                        <h3 id="johnFlowPreviewHeadline">Custom Energy Solutions | Factory Direct</h3>
+                        <p id="johnFlowPreviewDescription">Reliable OEM manufacturing, strict quality control and global delivery support.</p>
+                        <div class="john-preview-links" id="johnFlowPreviewLinks"><span>Products</span><span>Contact Us</span></div>
+                      </div>
+                      <div class="john-flow-preview-skeleton" aria-hidden="true"><span class="brand"></span><span class="url"></span><span class="headline"></span><span class="headline short"></span><span class="copy"></span><span class="copy short"></span><span class="links"></span></div>
+                    </article>
+                    <div class="john-flow-preview-note"><i data-lucide="bot"></i><p><strong>John 会持续优化</strong><span>投放后自动监测预算、搜索词、地区与转化异常，并把可执行建议送到首页。</span></p></div>
+                  </aside>
+                </div>
+              </section>
+
+              <section class="john-flow-step" id="johnFlowCompleteStep" data-john-flow-step="complete" hidden>
+                <article class="john-flow-card john-flow-success-card">
+                  <div class="john-flow-success-icon"><i data-lucide="circle-check-big"></i></div>
+                  <span class="john-flow-eyebrow">创建完成</span>
+                  <h2>广告已创建</h2>
+                  <p>John 会持续监测预算、搜索词、地区与转化异常。</p>
+                  <div class="john-flow-success-summary" id="johnFlowSuccessSummary"></div>
+                  <div class="john-flow-success-actions"><button class="john-flow-secondary" id="johnFlowGoManage" type="button"><i data-lucide="chart-no-axes-combined"></i>去广告管理</button><button class="john-flow-primary" id="johnFlowContinueAd" type="button"><i data-lucide="plus"></i>继续创建广告</button></div>
+                </article>
+              </section>
+            </main>
+          </div>
+        </section>
+
+        <dialog class="john-campaign-dialog john-campaign-setup-dialog" id="johnCampaignSetupDialog" aria-labelledby="john-campaign-setup-title">
+          <form class="john-campaign-shell" id="johnCampaignSetupForm" method="dialog" novalidate>
+            <header class="john-campaign-dialog-header">
+              <div><p>Google Search · 投放设置</p><h2 id="john-campaign-setup-title">新建广告系列</h2></div>
+              <button class="john-dialog-close" type="button" data-john-campaign-close aria-label="关闭新建广告系列"><i data-lucide="x"></i></button>
+            </header>
+            <nav class="john-wizard-steps john-campaign-steps" aria-label="新建广告系列步骤">
+              <button class="active" type="button" data-john-campaign-step="0"><span>1</span>投放范围</button>
+              <button type="button" data-john-campaign-step="1"><span>2</span>预算排期</button>
+            </nav>
+            <div class="john-campaign-setup-main">
+              <section class="john-wizard-panel active" data-john-campaign-panel="0">
+                <div class="john-wizard-heading"><span>01</span><div><h3>设置广告系列的投放范围</h3><p>广告系列统一管理网站、目标市场和产品线，子广告会自动继承这些设置。</p></div></div>
+                <label class="john-field"><span>独立站域名</span><input id="johnCampaignDomain" type="url" placeholder="www.yourcompany.com" autocomplete="url" /></label>
+                <fieldset class="john-market-field"><legend>投放国家（可多选）</legend><div class="john-country-grid" id="johnCampaignCountryGrid"></div></fieldset>
+                <label class="john-field"><span>产品线（可选）</span><select id="johnCampaignProductLine"><option value="">全部产品</option><option>Solar Energy Storage</option><option>Commercial Battery</option><option>Home Battery</option><option>OEM Services</option></select></label>
+              </section>
+              <section class="john-wizard-panel" data-john-campaign-panel="1" hidden>
+                <div class="john-wizard-heading"><span>02</span><div><h3>设置预算与排期</h3><p>创建后广告系列先保持待完善状态；添加并启用至少一个广告后才能开始投放。</p></div></div>
+                <label class="john-field"><span>广告系列名称</span><input id="johnCampaignName" type="text" maxlength="80" placeholder="例如：US Solar Storage Search Campaign" /></label>
+                <div class="john-budget-fields"><label class="john-field"><span>开始日期</span><input id="johnCampaignStartDate" type="date" /></label><label class="john-field"><span>结束日期（可选）</span><input id="johnCampaignEndDate" type="date" /></label><label class="john-field john-budget-input"><span>日预算（USD）</span><div><b>$</b><input id="johnCampaignBudget" type="number" min="1" step="1" placeholder="100" /></div></label></div>
+              </section>
+              <p class="john-wizard-error" id="johnCampaignError" role="alert" hidden></p>
+            </div>
+            <footer class="john-wizard-footer"><span id="johnCampaignProgress">第 1 步，共 2 步</span><div><button class="john-button-secondary" id="johnCampaignBack" type="button" hidden>上一步</button><button class="john-button-primary" id="johnCampaignNext" type="button">下一步</button></div></footer>
+          </form>
+        </dialog>
+
+        <dialog class="john-campaign-dialog" id="johnCampaignDialog" aria-labelledby="john-campaign-dialog-title">
+          <form class="john-campaign-shell" id="johnCampaignForm" method="dialog" novalidate>
+            <header class="john-campaign-dialog-header">
+              <div>
+                <p>Google Search · 广告素材</p>
+                <h2 id="john-campaign-dialog-title">新建广告</h2>
+              </div>
+              <button class="john-dialog-close" type="button" data-john-dialog-close aria-label="关闭新建广告"><i data-lucide="x"></i></button>
+            </header>
+
+            <nav class="john-wizard-steps john-ad-steps" aria-label="新建广告步骤">
+              <button class="active" type="button" data-john-wizard-step="0"><span>1</span>关键词</button>
+              <button type="button" data-john-wizard-step="1"><span>2</span>广告文案</button>
+              <button type="button" data-john-wizard-step="2"><span>3</span>站内链接</button>
+              <button type="button" data-john-wizard-step="3"><span>4</span>宣传信息</button>
+            </nav>
+
+            <div class="john-wizard-layout">
+              <div class="john-wizard-main">
+                <section class="john-wizard-panel active" data-john-panel="0">
+                  <div class="john-wizard-heading"><span>01</span><div><h3>为广告生成独立关键词</h3><p>选择所属广告系列并命名广告，John 会基于系列范围生成该广告专属的关键词与否定词。</p></div></div>
+                  <label class="john-field"><span>所属广告系列</span><select id="johnAdCampaignSelect"></select></label>
+                  <label class="john-field"><span>广告名称</span><input id="johnAdName" type="text" maxlength="80" placeholder="例如：核心产品采购意图广告" /></label>
+                  <div class="john-parent-scope" id="johnAdParentScope"></div>
+                  <button class="john-analyze-button" id="johnAnalyzeButton" type="button"><i data-lucide="sparkles"></i>让 John 分析网站并生成关键词</button>
+                </section>
+
+                <section class="john-wizard-panel" data-john-panel="1" hidden>
+                  <div class="john-wizard-heading"><span>02</span><div><h3>审核 John 生成的英文广告文案</h3><p>保留最适合的标题和描述，内容会同步更新到右侧广告预览。</p></div></div>
+                  <div class="john-asset-block"><header><h4>广告标题</h4><span>最多 30 个字符</span></header><div id="johnHeadlineFields"></div><button type="button" data-john-add-asset="headline"><i data-lucide="plus"></i>添加标题</button></div>
+                  <div class="john-asset-block"><header><h4>广告描述</h4><span>最多 90 个字符</span></header><div id="johnDescriptionFields"></div><button type="button" data-john-add-asset="description"><i data-lucide="plus"></i>添加描述</button></div>
+                </section>
+
+                <section class="john-wizard-panel" data-john-panel="2" hidden>
+                  <div class="john-wizard-heading"><span>03</span><div><h3>补充高意图站内链接</h3><p>把访客直接带到产品、案例、质量与联系页面，缩短转化路径。</p></div></div>
+                  <div class="john-sitelink-list" id="johnSitelinkFields"></div>
+                  <div class="john-sitelink-actions">
+                    <button class="john-add-row" type="button" data-john-add-sitelink><i data-lucide="plus"></i>添加站内链接</button>
+                    <span id="johnSitelinkCount" aria-live="polite">0 / 6</span>
+                  </div>
+                </section>
+
+                <section class="john-wizard-panel" data-john-panel="3" hidden>
+                  <div class="john-wizard-heading"><span>04</span><div><h3>选择宣传信息</h3><p>用短卖点强调询价速度、样品、定制与质量能力。</p></div></div>
+                  <div class="john-callout-grid" id="johnCalloutFields"></div>
+                  <div class="john-inline-add"><input id="johnCalloutInput" maxlength="25" placeholder="输入英文宣传信息" /><button type="button" data-john-add-callout>添加</button></div>
+                </section>
+
+                <p class="john-wizard-error" id="johnWizardError" role="alert" hidden></p>
+              </div>
+
+              <aside class="john-wizard-side">
+                <section class="john-keyword-workspace" id="johnKeywordWorkspace" aria-label="关键词分析与编辑" aria-live="polite"></section>
+                <section class="john-ad-preview" id="johnAdPreview" aria-label="Google 搜索广告实时预览" hidden>
+                  <header><span>实时预览</span><strong>Google 搜索广告</strong></header>
+                  <article>
+                    <div class="john-preview-brand"><span>OZ</span><div><strong id="johnPreviewBrand">Your Company</strong><small id="johnPreviewUrl">https://yourcompany.com</small></div><b>⋮</b></div>
+                    <p class="john-preview-sponsored">赞助商广告</p>
+                    <h3 id="johnPreviewHeadline">Custom Energy Solutions | Factory Direct</h3>
+                    <p id="johnPreviewDescription">Reliable OEM manufacturing, strict quality control and global delivery support.</p>
+                    <div class="john-preview-links" id="johnPreviewLinks"><span>Products</span><span>Contact Us</span></div>
+                  </article>
+                  <div class="john-preview-note"><i data-lucide="bot"></i><p><strong>John 会持续优化</strong><span>投放后自动监测预算、搜索词、地区与转化异常，并把可执行建议送到首页。</span></p></div>
+                </section>
+              </aside>
+            </div>
+
+            <footer class="john-wizard-footer">
+              <span id="johnWizardProgress">第 1 步，共 4 步</span>
+              <div><button class="john-button-secondary" id="johnWizardBack" type="button" hidden>上一步</button><button class="john-button-primary" id="johnWizardNext" type="button">下一步</button></div>
+            </footer>
+          </form>
+        </dialog>
+
+        <section class="wendy-page" id="wendyPage" aria-labelledby="wendy-title" hidden>
+          <div id="wendyApp" class="wv-app"></div>
+          <header class="wendy-hero">
+            <div class="wendy-hero-copy">
+              <p class="wendy-kicker">2026年6月23日 星期二</p>
+              <h1 id="wendy-title">Wendy 帮你持续运营海外社媒</h1>
+              <p>先规划一整个运营周期，再一次性生成多平台、多内容形式的发布计划。</p>
+              <div class="wendy-hero-actions" aria-label="Wendy快捷操作">
+                <button class="wendy-primary wendy-ai-generate-button" data-wendy-strategy-create type="button"><i data-lucide="sparkles"></i>AI发布</button>
+                <button class="wendy-secondary wendy-quick-publish-button" data-wendy-open-publisher type="button"><i data-lucide="send"></i>快速发布</button>
+              </div>
+            </div>
+            <aside class="wendy-account-summary" aria-label="社媒账号绑定状态">
+              <div>
+                <span>已绑定社媒平台</span>
+                <strong>2<small>/4</small></strong>
+                <p id="wendyHomeAccountStatus">LinkedIn、Instagram 已绑定，2 个平台未授权</p>
+              </div>
+              <button class="wendy-account-manage" data-wendy-account-manage type="button"><i data-lucide="circle-user-round"></i>账号管理</button>
+            </aside>
+          </header>
+
+          <nav class="wendy-v11-tabs" aria-label="Wendy功能导航">
+            <button class="active" data-wendy-v11-tab="overview" type="button">概览</button>
+            <button data-wendy-v11-tab="plan" type="button">运营计划</button>
+            <button data-wendy-v11-tab="engagement" type="button">互动与商机</button>
+            <button data-wendy-v11-tab="analytics" type="button">社媒数据</button>
+            <button data-wendy-v11-tab="settings" type="button">托管设置</button>
+          </nav>
+
+          <div class="wendy-v11-panel active" data-wendy-v11-panel="overview">
+
+          <section class="wendy-plan-overview" id="wendyPlanOverview" aria-labelledby="wendy-plan-overview-title" hidden>
+            <div class="wendy-plan-overview-icon" aria-hidden="true"><i data-lucide="calendar-check-2"></i></div>
+            <div class="wendy-plan-overview-copy">
+              <span>正在执行的周期计划</span>
+              <h2 id="wendy-plan-overview-title">NOX 海外社媒增长计划</h2>
+              <p id="wendyPlanOverviewMeta">4 周 · 4 个平台 · 20 篇帖子</p>
+            </div>
+            <div class="wendy-plan-overview-progress">
+              <span><b id="wendyPlanReadyCount">20</b> 篇草稿已准备</span>
+              <div aria-hidden="true"><i></i></div>
+            </div>
+            <button data-wendy-open-active-plan type="button">查看计划<i data-lucide="arrow-right"></i></button>
+          </section>
+
+          <section class="wendy-calendar-shell" aria-label="Wendy发布日历">
+            <div class="wendy-calendar-toolbar">
+              <div class="wendy-range-controls" aria-label="日历日期控制">
+                <button class="wendy-icon-button" type="button" aria-label="上一段时间"><i data-lucide="chevron-left"></i></button>
+                <button class="wendy-text-button" type="button">今天</button>
+                <button class="wendy-icon-button" type="button" aria-label="下一段时间"><i data-lucide="chevron-right"></i></button>
+                <strong id="wendyCalendarRange">2026年7月13日 - 19日</strong>
+              </div>
+              <div class="wendy-view-controls">
+                <div class="wendy-segmented" role="tablist" aria-label="日历视图">
+                  <button class="active" data-wendy-calendar-view="week" type="button" role="tab" aria-selected="true">周</button>
+                  <button data-wendy-calendar-view="month" type="button" role="tab" aria-selected="false">月</button>
+                  <button data-wendy-calendar-view="list" type="button" role="tab" aria-selected="false">列表</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="wendy-calendar-subbar">
+              <p id="wendyCalendarHint"><i data-lucide="sparkles"></i>本周最佳发布窗口集中在周二至周四 10:00-16:00，已自动避开内容冲突。</p>
+              <div class="wendy-calendar-state-legend" aria-label="发布状态说明">
+                <span class="published"><i data-lucide="circle-check-big"></i>过去 · 已发送</span>
+                <span class="current"><i data-lucide="radio"></i>现在 · 待检查</span>
+                <span class="scheduled"><i data-lucide="clock-3"></i>未来 · 已排期</span>
+              </div>
+            </div>
+
+            <div class="wendy-week-calendar" data-wendy-calendar-panel="week">
+              <div class="wendy-week-header" aria-hidden="true">
+                <span>时间</span>
+                <strong>周一 7/13</strong>
+                <strong class="active">周二 7/14</strong>
+                <strong>周三 7/15</strong>
+                <strong>周四 7/16</strong>
+                <strong>周五 7/17</strong>
+                <strong>周六 7/18</strong>
+                <strong>周日 7/19</strong>
+              </div>
+
+              <div class="wendy-week-body">
+                <div class="wendy-time-axis" aria-hidden="true">
+                  <span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span>
+                  <span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span>
+                  <span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span>
+                  <span>20:00</span>
+                </div>
+                <div class="wendy-day-column" data-day="2026-07-13"></div>
+                <div class="wendy-day-column" data-day="2026-07-14"></div>
+                <div class="wendy-day-column" data-day="2026-07-15"></div>
+                <div class="wendy-day-column" data-day="2026-07-16"></div>
+                <div class="wendy-day-column" data-day="2026-07-17"></div>
+                <div class="wendy-day-column" data-day="2026-07-18"></div>
+                <div class="wendy-day-column" data-day="2026-07-19"></div>
+              </div>
+            </div>
+
+            <div class="wendy-month-calendar" data-wendy-calendar-panel="month" hidden>
+              <div class="wendy-month-weekdays" aria-hidden="true">
+                <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span>
+              </div>
+              <div class="wendy-month-grid" id="wendyMonthGrid" aria-label="2026年7月月视图"></div>
+            </div>
+
+            <div class="wendy-status-board" data-wendy-calendar-panel="list" hidden>
+              <div class="wendy-status-list" id="wendyStatusList"></div>
+            </div>
+          </section>
+          </div>
+
+          <section class="wendy-v11-panel" data-wendy-v11-panel="plan" aria-labelledby="wendy-v11-plan-title" hidden>
+            <header class="wendy-v11-page-head">
+              <div><p>2026年8月4日 星期二</p><h2 id="wendy-v11-plan-title">本周运营计划</h2></div>
+              <select aria-label="选择运营周期"><option>2026年8月3日 - 8月9日</option></select>
+            </header>
+            <section class="wendy-v11-strategy-strip">
+              <strong><i data-lucide="shield-check"></i>已确认运营策略</strong>
+              <span><small>核心目标</small>获取 B2B 商机</span>
+              <span><small>主推产品</small>智能工业传感器 X100</span>
+              <span><small>目标市场</small>北美、欧洲</span>
+              <span><small>已连接平台</small>4 个</span>
+              <span><small>本周点数</small>960 点</span>
+            </section>
+            <div class="wendy-v11-plan-layout">
+              <main>
+                <div class="wendy-v11-section-title"><div><h3>内容企划 <span>3</span></h3><p>每个企划派生适合不同平台的帖子</p></div><div class="wendy-v11-segment"><button class="active" type="button">按企划查看</button><button type="button">列表查看</button></div></div>
+                <article class="wendy-v11-plan-card">
+                  <header><b>1</b><div><h3>行业痛点解析 <em>来源：行业洞察</em></h3><p>分析制造业设备数据采集中常见的成本与停机问题。</p></div><span class="ready">已安排</span><button data-v11-action="adjust">调整企划</button></header>
+                  <div class="wendy-v11-post-row"><span><img src="assets/LinkedIn.svg" alt="" />制造业数据采集的3大挑战</span><small>8月4日 09:30 · 待发布</small></div>
+                  <div class="wendy-v11-post-row"><span><img src="assets/Instagram.svg" alt="" />你是否也在为数据丢失而烦恼？</span><small>8月4日 11:00 · 待发布</small></div>
+                </article>
+                <article class="wendy-v11-plan-card">
+                  <header><b>2</b><div><h3>客户成功故事 <em>来源：客户案例</em></h3><p>分享汽车零部件企业使用 X100 改善产线效率的真实过程。</p></div><span class="review">发布前48小时</span><button data-v11-action="adjust">调整企划</button></header>
+                  <div class="wendy-v11-post-row"><span><img src="assets/LinkedIn.svg" alt="" />30%效率提升背后的改造路径</span><small>8月6日 10:00 · 待查看</small></div>
+                  <div class="wendy-v11-post-row"><span><img src="assets/Instagram.svg" alt="" />他们如何做到更稳定地生产</span><small>8月6日 10:30 · 待查看</small></div>
+                  <div class="wendy-v11-post-row"><span><img src="assets/TikTok.svg" alt="" />一分钟了解 X100 的现场价值</span><small>8月6日 15:00 · 待查看</small></div>
+                </article>
+                <article class="wendy-v11-plan-card">
+                  <header><b>3</b><div><h3>产品能力解读 <em>来源：产品资料</em></h3><p>拆解 X100 的核心能力与工业现场适配优势。</p></div><span class="ready">已安排</span><button data-v11-action="adjust">调整企划</button></header>
+                  <div class="wendy-v11-post-row"><span><img src="assets/LinkedIn.svg" alt="" />X100核心功能亮点解析</span><small>8月8日 10:00 · 已排期</small></div>
+                  <div class="wendy-v11-post-row"><span><img src="assets/Instagram.svg" alt="" />看懂 X100 的5大优势</span><small>8月8日 10:30 · 已排期</small></div>
+                </article>
+              </main>
+              <aside class="wendy-v11-side-stack">
+                <section><h3>本周运营总览</h3><div class="wendy-v11-mini-stats"><span><b>3</b>内容企划</span><span><b>7</b>平台帖子</span><span><b>960</b>周期点数</span></div></section>
+                <section><h3>本周内容机会</h3><article><b><i data-lucide="users"></i>对标账号学习</b><p>同行近期围绕数字孪生展开深度内容，适合加入下周计划。</p><button type="button">查看详情</button></article><article><b><i data-lucide="flame"></i>行业热点</b><p>工业 AI 测试标准成为本周讨论热点。</p><button type="button">AI发布</button></article></section>
+                <section><h3>计划变更</h3><p><i class="dot green"></i>新增内容企划“产品能力解读”</p><p><i class="dot orange"></i>客户成功故事调整至周四</p></section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="wendy-v11-panel" data-wendy-v11-panel="engagement" aria-labelledby="wendy-v11-engagement-title" hidden>
+            <header class="wendy-v11-page-head"><div><p>2026年8月4日 星期二</p><h2 id="wendy-v11-engagement-title">互动与商机</h2></div><div class="wendy-v11-head-stats"><span>待处理互动<b>5</b></span><span>明确询盘<b>2</b></span><span>有效商机<b>2</b></span></div></header>
+            <div class="wendy-v11-auto-reply"><i data-lucide="shield-check"></i>低风险自动回复已开启</div>
+            <div class="wendy-v11-engagement-grid">
+              <aside class="wendy-v11-queue">
+                <div class="wendy-v11-queue-tabs"><button class="active">评论</button><button>私信</button><button>@提及</button></div>
+                <div class="wendy-v11-filters"><button class="active">全部</button><button>待回复</button><button>已处理</button></div>
+                <button class="wendy-v11-contact active" data-v11-contact><img src="assets/LinkedIn.svg" alt="" /><span><b>Alex Morgan</b><small>关于 X100 集成与交付周期咨询</small><em>询盘 · 待回复</em></span><time>11:20</time></button>
+                <button class="wendy-v11-contact" data-v11-contact><img src="assets/LinkedIn.svg" alt="" /><span><b>David Lee</b><small>这个客户案例很有价值</small><em>有效互动 · 已回复</em></span><time>10:45</time></button>
+                <button class="wendy-v11-contact" data-v11-contact><img src="assets/Instagram.svg" alt="" /><span><b>Emma Zhang</b><small>X100支持哪些通信协议？</small><em>询盘 · 待回复</em></span><time>09:30</time></button>
+                <button class="wendy-v11-contact" data-v11-contact><img src="assets/Instagram.svg" alt="" /><span><b>Carlos Alvarez</b><small>希望进一步讨论合作</small><em>转人工</em></span><time>昨天</time></button>
+              </aside>
+              <main class="wendy-v11-thread">
+                <div class="wendy-v11-source"><img src="assets/LinkedIn.svg" alt="" /><span>来源：客户成功故事 · LinkedIn</span></div>
+                <article class="wendy-v11-source-post"><div class="wendy-v11-post-image"></div><div><b>客户成功故事：产线数字化升级实践</b><p>X100 助力客户实现设备互联、能效优化与产线透明化管理。</p><small>128 Reactions · 24 评论</small></div></article>
+                <section class="wendy-v11-comment"><header><b>Alex Morgan</b><time>11:20</time></header><p>我们正在评估将 X100 接入现有 PLC 和 MES 系统，想了解集成方案与交付周期。</p></section>
+                <section class="wendy-v11-reply"><b>Wendy</b><p>感谢关注。我们已收到您的咨询，正在为您整理相关资料，稍后将为您详细解答。</p><small>自动回复 · 已发送</small></section>
+                <footer><button id="v11AiReply" type="button"><i data-lucide="sparkles"></i>Wendy 帮我拟回复</button><textarea id="v11ReplyText" placeholder="输入回复内容…"></textarea><button id="v11SendReply" class="primary" type="button">回复</button></footer>
+              </main>
+              <aside class="wendy-v11-lead-panel">
+                <section><div class="wendy-v11-avatar">AM</div><h3>Alex Morgan</h3><p>Digital Manufacturing Manager</p><small>德国 · 慕尼黑</small></section>
+                <section><h3>有效互动 <a>2次互动</a></h3><p>点赞了客户成功故事，并询问系统集成。</p></section>
+                <section><h3>询盘 <a>1条</a></h3><p>关于 X100 集成与交付周期咨询。</p></section>
+                <section><h3>意向判断 <span>中高意向</span></h3><p>已明确提出系统能力与交付周期，处于评估阶段。</p></section>
+                <section><h3>关联产品</h3><p>智能工业传感器 X100</p></section>
+                <section><h3>建议下一步</h3><ul><li>发送集成方案与交付周期资料</li><li>安排与技术专家的线上沟通</li></ul><button id="v11AddLead" type="button"><i data-lucide="bell"></i>加入客户池并提醒销售</button></section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="wendy-v11-panel" data-wendy-v11-panel="analytics" aria-labelledby="wendy-v11-analytics-title" hidden>
+            <header class="wendy-v11-page-head"><div><p>2026年8月4日 星期二</p><h2 id="wendy-v11-analytics-title">社媒数据</h2></div><div class="wendy-v11-filter-row"><select><option>近30天</option></select><select><option>全部平台</option></select><select><option>全部账号</option></select><span id="v11SyncTime">最近同步：今天 10:30</span><button id="v11Sync" type="button">立即同步</button></div></header>
+            <div class="wendy-v11-kpis"><article><span>粉丝净增长</span><b>+1,258</b><small>较前30天 ↑18.6%</small></article><article><span>曝光/播放</span><b>128,560</b><small>较前30天 ↑23.4%</small></article><article><span>有效互动</span><b>5,842</b><small>较前30天 ↑14.1%</small></article><article><span>询盘</span><b>246</b><small>较前30天 ↑11.7%</small></article><article><span>有效商机</span><b>83</b><small>较前30天 ↑18.1%</small></article></div>
+            <div class="wendy-v11-analytics-grid">
+              <section class="wendy-v11-chart"><header><h3>账号表现趋势</h3><span>LinkedIn · Instagram · TikTok · YouTube</span></header><div class="v11-chart-area"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,165 70,140 140,128 210,110 280,103 350,85 420,78 500,50 600,42"/><polyline class="pink" points="0,178 70,166 140,150 210,145 280,126 350,119 420,112 500,91 600,83"/></svg></div></section>
+              <section class="wendy-v11-funnel"><h3>转化漏斗与来源</h3><div><span>有效互动<b>5,842</b></span><span>询盘<b>246</b></span><span>有效商机<b>83</b></span></div><p>LinkedIn 52.4% · Instagram 27.6% · 其他 20%</p></section>
+              <section class="wendy-v11-table"><header><h3>内容企划表现</h3><button>查看全部企划</button></header><table><thead><tr><th>内容企划</th><th>覆盖平台</th><th>曝光/播放</th><th>有效互动</th><th>询盘</th><th>有效商机</th></tr></thead><tbody><tr><td>行业痛点解析</td><td>4个平台</td><td>38,420</td><td>1,786</td><td>74</td><td>24</td></tr><tr><td>客户成功故事</td><td>3个平台</td><td>29,810</td><td>1,245</td><td>58</td><td>19</td></tr><tr><td>产品能力解读</td><td>4个平台</td><td>24,330</td><td>1,102</td><td>46</td><td>15</td></tr></tbody></table></section>
+              <section class="wendy-v11-insights"><h3>平台对比</h3><p><b>LinkedIn</b><span>商机贡献最高</span></p><p><b>Instagram</b><span>互动增长最快</span></p><p><b>TikTok</b><span>数据同步中</span></p><h3>对标账号洞察</h3><p>高频主题：技术解读、客户案例、产品优势</p><a href="#dashboard">查看全局商业看板</a></section>
+            </div>
+            <p class="wendy-v11-data-legend"><span class="green">● 可获取</span><span class="orange">● 同步中</span><span>● 暂不可获取</span></p>
+          </section>
+
+          <section class="wendy-v11-panel" data-wendy-v11-panel="settings" aria-labelledby="wendy-v11-settings-title" hidden>
+            <header class="wendy-v11-page-head"><div><p>2026年8月4日 星期二</p><h2 id="wendy-v11-settings-title">托管设置 <span class="wendy-v11-running">● 正在托管</span></h2></div></header>
+            <section class="wendy-v11-current-plan"><h3>当前托管方案</h3><div><span><small>运营目标</small>获取 B2B 商机</span><span><small>主推产品</small>智能工业传感器 X100</span><span><small>目标市场</small>北美、欧洲</span><span><small>每周内容企划</small>3</span><span><small>每周平台帖子</small>7</span><span><small>周期点数</small>960 点</span><span><small>下次周期生成</small>8月7日</span></div></section>
+            <div class="wendy-v11-settings-grid">
+              <main>
+                <section><header><h3><i data-lucide="globe-2"></i>运营范围</h3><button type="button">编辑</button></header><div><span><small>目标市场</small>北美、欧洲</span><span><small>内容语言</small>英语（EN）</span><span><small>已连接账号</small>LinkedIn、Instagram、TikTok、YouTube</span></div></section>
+                <section><header><h3><i data-lucide="calendar-days"></i>内容与节奏</h3><button type="button">编辑</button></header><div><span><small>每周内容企划</small>3 篇</span><span><small>每周平台帖子</small>7 条</span><span><small>图文搭配</small>纯文字与单图</span></div></section>
+                <section><header><h3><i data-lucide="flame"></i>对标与热点</h3><button type="button">编辑</button></header><div><span><small>对标账号</small>1 个</span><span><small>行业关键词</small>工业 AI、物联网、智能制造</span></div></section>
+              </main>
+              <aside>
+                <label><span><b>自动发布</b><small>内容生成后自动发布到各平台</small></span><input type="checkbox" checked /></label>
+                <label><span><b>低风险自动回复</b><small>自动回复事实充分的低风险消息</small></span><input type="checkbox" checked /></label>
+                <button type="button"><span><b>发布前提醒</b><small>内容发布前提醒我</small></span><em>48小时、24小时</em></button>
+                <button type="button"><span><b>生效规则</b><small>新设置的生效时间</small></span><em>周四生成下周计划</em></button>
+                <div class="wendy-v11-stop-actions"><button id="v11Pause" type="button">暂停托管</button><button type="button">结束托管</button></div>
+              </aside>
+            </div>
+            <footer class="wendy-v11-savebar"><span><i data-lucide="sparkles"></i><b>设置已修改，将从下周生效</b><small>请确认更新以保存最新设置</small></span><div><button id="v11CancelSettings" type="button">取消</button><button id="v11SaveSettings" type="button">确认更新</button></div></footer>
+          </section>
+
+          <div class="wendy-publisher" id="wendyPublisher" hidden>
+            <div class="wendy-publisher-backdrop" data-wendy-close-publisher></div>
+            <form class="wendy-publisher-panel" id="wendyPublisherPanel" aria-labelledby="wendyPublisherTitle">
+              <header>
+                <div>
+                  <h2 id="wendyPublisherTitle">快速发布</h2>
+                  <span id="wendyPublisherSubtitle">选择平台、内容、素材与排期，快速发布社媒内容</span>
+                </div>
+                <button class="wendy-icon-button" data-wendy-close-publisher type="button" aria-label="关闭"><i data-lucide="x"></i></button>
+              </header>
+              <div class="wendy-publisher-mode" id="wendyPublisherMode" hidden></div>
+              <div class="wendy-sent-preview" id="wendySentPreview" hidden></div>
+              <div class="wendy-publisher-body" id="wendyPublisherBody">
+                <section class="wendy-publisher-main" aria-label="Post内容设置">
+                  <div class="wendy-publisher-block">
+                    <div class="wendy-block-heading">
+                      <div>
+                        <strong>发布平台</strong>
+                        <span>选择要同步分发的平台</span>
+                      </div>
+                      <select id="wendyPublishPlatform" aria-label="主发布平台" hidden>
+                        <option>LinkedIn</option>
+                        <option>Instagram</option>
+                      </select>
+                    </div>
+                    <div class="wendy-platform-picker" aria-label="目标平台">
+                      <button class="active" data-wendy-platform-option="LinkedIn" type="button"><img class="wendy-social-icon" data-wendy-social-icon="linkedin" src="assets/LinkedIn.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>LinkedIn</span></button>
+                      <button data-wendy-platform-option="Instagram" type="button"><img class="wendy-social-icon" data-wendy-social-icon="instagram" src="assets/Instagram.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>Instagram</span></button>
+                    </div>
+                  </div>
+
+                  <div class="wendy-publisher-block">
+                    <div class="wendy-block-heading">
+                      <div>
+                        <strong>发布文案</strong>
+                        <span>编辑平台文案，或让 Wendy 基于素材生成</span>
+                      </div>
+                    </div>
+                    <label class="wendy-field wendy-caption-field">
+                      <textarea id="wendyPublishCopy" rows="7">Built for daily warehouse use, our Manual &amp; Electric Pallet Truck range is available in 2T, 3T and 5T capacities. A one-piece hydraulic cylinder, stamped fork, reinforced steel frame and CE certification deliver dependable handling with long-term value.</textarea>
+                      <button class="wendy-ai-button" data-wendy-generate-caption type="button"><i data-lucide="wand-sparkles"></i>AI 润色</button>
+                    </label>
+                  </div>
+
+                  <div class="wendy-publisher-block">
+                    <div class="wendy-block-heading">
+                      <div>
+                        <strong>素材</strong>
+                        <span>从资料库选择或上传图片、短视频</span>
+                      </div>
+                    </div>
+                    <div class="wendy-media-grid" aria-label="Post素材">
+                      <button class="upload selected" type="button"><i data-lucide="upload"></i><span>上传或从知识库选择</span></button>
+                    </div>
+                  </div>
+                </section>
+
+                <aside class="wendy-publisher-side" aria-label="排期与预览">
+                  <section class="wendy-publisher-block">
+                    <div class="wendy-block-heading">
+                      <div>
+                        <strong>发布时间</strong>
+                        <span>设置发布身份和发布时间</span>
+                      </div>
+                    </div>
+                    <div class="wendy-schedule-tabs" role="group" aria-label="发布方式">
+                      <button class="active" data-wendy-schedule-mode="now" type="button">立即发布</button>
+                      <button data-wendy-schedule-mode="schedule" type="button">定时发布</button>
+                    </div>
+                    <div class="wendy-date-time-row" id="wendyDateTimeRow" hidden>
+                      <div class="wendy-field wendy-picker-field">
+                        <span>日期</span>
+                        <button class="wendy-schedule-picker-trigger" id="wendyDatePickerTrigger" data-wendy-schedule-picker-trigger="date" type="button" aria-expanded="false" aria-controls="wendyDatePickerPopover">
+                          <i data-lucide="calendar-days"></i>
+                          <span id="wendyDatePickerLabel">2026年7月7日</span>
+                          <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="wendy-schedule-picker-popover wendy-date-picker-popover" id="wendyDatePickerPopover" data-wendy-schedule-picker-popover="date" hidden>
+                          <div class="wendy-picker-calendar-header">
+                            <button data-wendy-schedule-month="previous" type="button" aria-label="上个月"><i data-lucide="chevron-left"></i></button>
+                            <strong id="wendyScheduleCalendarTitle">2026年7月</strong>
+                            <button data-wendy-schedule-month="next" type="button" aria-label="下个月"><i data-lucide="chevron-right"></i></button>
+                          </div>
+                          <div class="wendy-picker-calendar-weekdays" aria-hidden="true">
+                            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+                          </div>
+                          <div class="wendy-picker-calendar-grid" id="wendyScheduleCalendarGrid" role="grid" aria-label="选择发布日期"></div>
+                        </div>
+                      </div>
+                      <div class="wendy-field wendy-picker-field">
+                        <span>时间</span>
+                        <button class="wendy-schedule-picker-trigger" id="wendyTimePickerTrigger" data-wendy-schedule-picker-trigger="time" type="button" aria-expanded="false" aria-controls="wendyTimePickerPopover">
+                          <i data-lucide="clock-3"></i>
+                          <span id="wendyTimePickerLabel">10:30</span>
+                          <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="wendy-schedule-picker-popover wendy-time-picker-popover" id="wendyTimePickerPopover" data-wendy-schedule-picker-popover="time" hidden>
+                          <strong>选择时间</strong>
+                          <div class="wendy-time-select-row">
+                            <label><span>时</span><select id="wendyScheduleHour" aria-label="小时"></select></label>
+                            <label><span>分</span><select id="wendyScheduleMinute" aria-label="分钟"></select></label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <input id="wendyPublishDate" type="hidden" value="2026-07-07" />
+                    <input id="wendyPublishClock" type="hidden" value="10:30:00" />
+                    <input id="wendyPublishTime" type="hidden" value="2026-07-07T10:30:00" />
+                  </section>
+
+                  <section class="wendy-publisher-block">
+                    <div class="wendy-block-heading">
+                      <div>
+                        <strong>预览</strong>
+                        <span>当前平台发布预览</span>
+                      </div>
+                    </div>
+                    <article class="wendy-publisher-preview" id="wendyPublisherPreview" aria-live="polite"></article>
+                  </section>
+                </aside>
+              </div>
+              <footer id="wendyPublisherFooter">
+                <button class="wendy-secondary" data-wendy-close-publisher type="button">取消</button>
+                <div class="wendy-publisher-footer-actions">
+                  <button class="wendy-secondary" data-wendy-save-draft type="button"><i data-lucide="save"></i>保存草稿</button>
+                  <button class="wendy-primary" data-wendy-schedule-post type="button"><i data-lucide="send"></i>发布</button>
+                </div>
+              </footer>
+            </form>
+          </div>
+        </section>
+
+        <section class="wendy-accounts-page" id="wendyAccountsPage" aria-labelledby="wendy-accounts-title" hidden>
+          <nav class="wendy-accounts-breadcrumb" aria-label="当前位置">
+            <button class="wendy-accounts-breadcrumb-back" data-wendy-back-home type="button">社媒运营 Wendy</button>
+            <i data-lucide="slash"></i>
+            <h1 id="wendy-accounts-title">账号管理</h1>
+          </nav>
+
+          <div class="wendy-account-list" id="wendyAccountList" aria-live="polite"></div>
+        </section>
+
+        <section class="wendy-agent-page" id="wendyAgentPage" aria-labelledby="wendy-agent-title" hidden>
+          <header class="wendy-agent-topbar">
+            <button class="wendy-agent-back" id="backFromWendyAgent" type="button" aria-label="返回社媒运营 Wendy">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>返回 Wendy</span>
+            </button>
+            <h1 id="wendy-agent-title">制定周期社媒运营策略</h1>
+            <button class="wendy-agent-panel-button" data-wendy-strategy-reset type="button" aria-label="重新制定策略">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            </button>
+          </header>
+
+          <div class="wendy-strategy-shell" id="wendyStrategyShell" data-step="brief">
+            <ol class="wendy-strategy-progress" aria-label="策略制定进度">
+              <li class="active" data-wendy-strategy-progress="brief"><span>1</span><div><strong>需求沟通</strong><small>明确周期与目标</small></div></li>
+              <li data-wendy-strategy-progress="review"><span>2</span><div><strong>策略与日历</strong><small>查看整期计划</small></div></li>
+              <li data-wendy-strategy-progress="sample"><span>3</span><div><strong>确认代表样稿</strong><small>1 个平台 · 1 篇帖子</small></div></li>
+              <li data-wendy-strategy-progress="complete"><span>4</span><div><strong>推广至全计划</strong><small>批量创建草稿</small></div></li>
+            </ol>
+
+            <section class="wendy-strategy-view wendy-strategy-brief-view" data-wendy-strategy-view="brief">
+              <div class="wendy-strategy-layout">
+                <main class="wendy-strategy-conversation" aria-labelledby="wendy-strategy-conversation-title">
+                  <header class="wendy-strategy-section-heading">
+                    <div>
+                      <span class="wendy-strategy-eyebrow">策略对话</span>
+                      <h2 id="wendy-strategy-conversation-title">告诉 Wendy 这段时间想达成什么</h2>
+                      <p>可以直接输入完整需求，也可以点击快捷选项逐步调整。</p>
+                    </div>
+                    <span class="wendy-strategy-status"><i data-lucide="sparkles"></i>实时理解需求</span>
+                  </header>
+
+                  <div class="wendy-strategy-messages" id="wendyStrategyMessages" aria-live="polite"></div>
+
+                  <div class="wendy-strategy-quick-groups" aria-label="策略快捷选项">
+                    <div class="wendy-strategy-dimension-progress" aria-live="polite">
+                      <div>
+                        <span id="wendyStrategyDimensionProgress">步骤 1/6</span>
+                        <strong id="wendyStrategyDimensionTitle">运营周期</strong>
+                      </div>
+                      <span aria-hidden="true"><i id="wendyStrategyDimensionBar"></i></span>
+                    </div>
+
+                    <section class="wendy-strategy-quick-group" data-wendy-strategy-dimension="0">
+                      <header><span>01</span><div><strong>运营周期</strong><small>选择计划覆盖时间</small></div></header>
+                      <div class="wendy-strategy-chips">
+                        <button data-wendy-strategy-option data-group="period" data-value="one_week" type="button">未来一周</button>
+                        <button class="selected" data-wendy-strategy-option data-group="period" data-value="one_month" type="button">未来一个月</button>
+                        <button data-wendy-strategy-option data-group="period" data-value="custom" type="button">自定义 3 周</button>
+                      </div>
+                    </section>
+
+                    <section class="wendy-strategy-quick-group" data-wendy-strategy-dimension="1" hidden>
+                      <header><span>02</span><div><strong>营销目标</strong><small>确认本周期主目标</small></div></header>
+                      <div class="wendy-strategy-chips">
+                        <button data-wendy-strategy-option data-group="goal" data-value="awareness" type="button">提升品牌认知</button>
+                        <button data-wendy-strategy-option data-group="goal" data-value="launch" type="button">新品推广</button>
+                        <button class="selected" data-wendy-strategy-option data-group="goal" data-value="leads" type="button">获取 B2B 线索</button>
+                        <button data-wendy-strategy-option data-group="goal" data-value="education" type="button">产品教育</button>
+                      </div>
+                    </section>
+
+                    <section class="wendy-strategy-quick-group" data-wendy-strategy-dimension="2" hidden>
+                      <header><span>03</span><div><strong>主推产品</strong><small>引用企业知识库资料</small></div></header>
+                      <div class="wendy-strategy-chips">
+                        <button class="selected" data-wendy-strategy-option data-group="product" data-value="pallet_truck" type="button">Manual &amp; Electric Pallet Truck</button>
+                        <button data-wendy-strategy-option data-group="product" data-value="brand" type="button">NOX 企业品牌</button>
+                      </div>
+                    </section>
+
+                    <section class="wendy-strategy-quick-group" data-wendy-strategy-dimension="3" hidden>
+                      <header><span>04</span><div><strong>内容方向</strong><small>可选择多个方向</small></div></header>
+                      <div class="wendy-strategy-chips">
+                        <button class="selected" data-wendy-strategy-option data-group="directions" data-value="product_value" data-multi="true" type="button">产品价值</button>
+                        <button class="selected" data-wendy-strategy-option data-group="directions" data-value="use_case" data-multi="true" type="button">应用场景</button>
+                        <button data-wendy-strategy-option data-group="directions" data-value="proof" data-multi="true" type="button">客户证明</button>
+                        <button data-wendy-strategy-option data-group="directions" data-value="industry" data-multi="true" type="button">行业洞察</button>
+                      </div>
+                    </section>
+
+                    <section class="wendy-strategy-quick-group" data-wendy-strategy-dimension="4" hidden>
+                      <header><span>05</span><div><strong>社媒渠道</strong><small>可选择多个平台</small></div></header>
+                      <div class="wendy-strategy-chips wendy-strategy-channel-chips">
+                        <button class="selected" data-wendy-strategy-option data-group="channels" data-value="LinkedIn" data-multi="true" type="button"><img src="assets/LinkedIn.svg" alt="" />LinkedIn</button>
+                        <button class="selected" data-wendy-strategy-option data-group="channels" data-value="Instagram" data-multi="true" type="button"><img src="assets/Instagram.svg" alt="" />Instagram</button>
+                        <button class="selected" data-wendy-strategy-option data-group="channels" data-value="TikTok" data-multi="true" type="button"><img src="assets/TikTok.svg" alt="" />TikTok</button>
+                        <button data-wendy-strategy-option data-group="channels" data-value="YouTube Shorts" data-multi="true" type="button"><img src="assets/YouTube.svg" alt="" />YouTube Shorts</button>
+                      </div>
+                    </section>
+
+                    <section class="wendy-strategy-quick-group" data-wendy-strategy-dimension="5" hidden>
+                      <header><span>06</span><div><strong>发布节奏</strong><small>所有平台每周合计</small></div></header>
+                      <div class="wendy-strategy-chips">
+                        <button data-wendy-strategy-option data-group="cadence" data-value="3" type="button">每周 3 篇</button>
+                        <button class="selected" data-wendy-strategy-option data-group="cadence" data-value="5" type="button">每周 5 篇</button>
+                        <button data-wendy-strategy-option data-group="cadence" data-value="7" type="button">每周 7 篇</button>
+                      </div>
+                    </section>
+
+                    <div class="wendy-strategy-dimension-actions">
+                      <button class="wendy-strategy-dimension-back" id="wendyStrategyDimensionPrevious" type="button" hidden><i data-lucide="arrow-left"></i>上一步</button>
+                      <span id="wendyStrategyDimensionHint">选择计划覆盖时间</span>
+                      <button class="wendy-strategy-dimension-next" id="wendyStrategyDimensionNext" type="button">下一步<i data-lucide="arrow-right"></i></button>
+                    </div>
+                  </div>
+
+                  <div class="wendy-strategy-composer">
+                    <textarea id="wendyStrategyInput" rows="3" maxlength="480" placeholder="例如：下个月主推托盘搬运车，希望获取欧美仓储客户线索，每周发 5 篇，LinkedIn 偏专业、TikTok 多做场景视频。"></textarea>
+                    <div>
+                      <span>⌘ / Ctrl + Enter 发送</span>
+                      <button id="wendyStrategySend" type="button"><i data-lucide="arrow-up"></i><span>发送给 Wendy</span></button>
+                    </div>
+                  </div>
+                </main>
+
+                <aside class="wendy-strategy-brief" aria-labelledby="wendy-strategy-brief-title">
+                  <header>
+                    <div><span>结构化 Brief</span><h2 id="wendy-strategy-brief-title">本周期需求</h2></div>
+                    <span class="complete"><i data-lucide="circle-check-big"></i>6/6</span>
+                  </header>
+                  <dl id="wendyStrategyBriefSummary"></dl>
+                  <div class="wendy-strategy-estimate">
+                    <span>预计内容规模</span>
+                    <strong id="wendyStrategyEstimate">20 篇帖子</strong>
+                    <small>确认策略前不会创建帖子或扣点</small>
+                  </div>
+                  <button class="wendy-strategy-primary" id="wendyGenerateStrategy" type="button"><i data-lucide="sparkles"></i>生成整期营销策略</button>
+                </aside>
+              </div>
+            </section>
+
+            <section class="wendy-strategy-view" data-wendy-strategy-view="review" hidden>
+              <header class="wendy-strategy-page-heading">
+                <div><span class="wendy-strategy-eyebrow">整期策略 V1</span><h2>NOX 海外社媒增长计划</h2><p id="wendyStrategyReviewSubtitle">未来一个月的多平台内容日历已生成。</p></div>
+                <button class="wendy-strategy-secondary" data-wendy-strategy-back="brief" type="button"><i data-lucide="message-square-more"></i>继续调整需求</button>
+              </header>
+              <div class="wendy-strategy-stats" id="wendyStrategyStats"></div>
+              <div class="wendy-strategy-review-grid">
+                <article class="wendy-strategy-card wendy-strategy-summary-card">
+                  <span class="wendy-strategy-eyebrow">策略主线</span>
+                  <h3 id="wendyStrategyHeadline">用真实场景与专业证明推动 B2B 询盘</h3>
+                  <p id="wendyStrategyNarrative"></p>
+                  <div class="wendy-strategy-pill-list" id="wendyStrategyPillars"></div>
+                </article>
+                <article class="wendy-strategy-card">
+                  <span class="wendy-strategy-eyebrow">渠道分工</span>
+                  <div class="wendy-strategy-channel-roles" id="wendyStrategyChannelRoles"></div>
+                </article>
+              </div>
+              <article class="wendy-strategy-card wendy-strategy-calendar-card">
+                <header><div><span class="wendy-strategy-eyebrow">内容日历</span><h3>整期发布计划</h3></div><span id="wendyStrategyCalendarCount">20 篇</span></header>
+                <div class="wendy-strategy-calendar-list" id="wendyStrategyCalendarList"></div>
+              </article>
+              <footer class="wendy-strategy-sticky-actions">
+                <div><strong>下一步只需确认 1 篇代表样稿</strong><span>确认后，Wendy 会把样稿规则推广到所有渠道和帖子。</span></div>
+                <button class="wendy-strategy-primary" id="wendyConfirmStrategy" type="button">确认策略，生成代表样稿<i data-lucide="arrow-right"></i></button>
+              </footer>
+            </section>
+
+            <section class="wendy-strategy-view" data-wendy-strategy-view="sample" hidden>
+              <header class="wendy-strategy-page-heading">
+                <div><span class="wendy-strategy-eyebrow">代表样稿确认</span><h2>只确认一个平台的一篇帖子</h2><p>这篇样稿的产品事实、语气、视觉方向和 CTA 将作为整期生成基准。</p></div>
+                <button class="wendy-strategy-secondary" data-wendy-strategy-back="review" type="button"><i data-lucide="arrow-left"></i>返回策略</button>
+              </header>
+              <div class="wendy-strategy-sample-grid">
+                <section class="wendy-strategy-sample-preview">
+                  <header><div><span id="wendySamplePlatformLabel">LinkedIn</span><strong id="wendySamplePostLabel">第 1 篇 · 产品价值</strong></div><span class="wendy-strategy-representative">代表样稿</span></header>
+                  <div id="wendyStrategySamplePreview"></div>
+                </section>
+                <aside class="wendy-strategy-sample-editor">
+                  <span class="wendy-strategy-eyebrow">确认标准</span>
+                  <h3>确认一次，应用到整期</h3>
+                  <p>当前只审核这 1 篇。确认后，Wendy 按平台差异自动改写其余文案与素材规格，不再逐篇确认。</p>
+                  <label for="wendyStrategySampleCopy"><span>样稿文案</span><textarea id="wendyStrategySampleCopy" rows="9"></textarea></label>
+                  <div class="wendy-strategy-sample-rules">
+                    <p><i data-lucide="badge-check"></i><span><strong>产品事实</strong>仅引用企业知识库资料</span></p>
+                    <p><i data-lucide="swatch-book"></i><span><strong>视觉方向</strong>工业场景、真实产品、清晰信息层级</span></p>
+                    <p><i data-lucide="mouse-pointer-click"></i><span><strong>统一 CTA</strong>引导访问独立站或提交询盘</span></p>
+                  </div>
+                  <button class="wendy-strategy-primary" id="wendyApproveSample" type="button"><i data-lucide="check-check"></i>确认样稿并推广到全计划</button>
+                  <small>确认后创建全部计划草稿；异常内容将单独标记并等待处理。</small>
+                </aside>
+              </div>
+            </section>
+
+            <section class="wendy-strategy-view" data-wendy-strategy-view="complete" hidden>
+              <div class="wendy-strategy-complete-card">
+                <span class="wendy-strategy-complete-icon"><i data-lucide="party-popper"></i></span>
+                <span class="wendy-strategy-eyebrow">策略已推广</span>
+                <h2>整期多平台草稿已准备</h2>
+                <p id="wendyStrategyCompleteText">代表样稿已扩展为 20 篇帖子，覆盖 3 个社媒平台。</p>
+                <div class="wendy-strategy-complete-metrics" id="wendyStrategyCompleteMetrics"></div>
+                <div class="wendy-strategy-complete-flow" aria-label="推广完成步骤">
+                  <span class="done"><i data-lucide="check"></i>确认 1 篇样稿</span><i data-lucide="arrow-right"></i>
+                  <span class="done"><i data-lucide="check"></i>适配全部平台</span><i data-lucide="arrow-right"></i>
+                  <span class="done"><i data-lucide="check"></i>创建整期草稿</span>
+                </div>
+                <button class="wendy-strategy-primary" id="wendyFinishStrategy" type="button">返回 Wendy 查看整期计划<i data-lucide="calendar-days"></i></button>
+              </div>
+            </section>
+          </div>
+
+          <div class="wendy-agent-thread" aria-live="polite" hidden>
+            <section class="wendy-plan-step" id="wendyPlanStep" aria-labelledby="wendy-plan-platform-title">
+              <section class="wendy-plan-card">
+                <header>
+                  <div>
+                    <h2 id="wendy-plan-platform-title">选择发布平台</h2>
+                    <p>选择 LinkedIn 或 Instagram 作为主发布平台</p>
+                  </div>
+                </header>
+                <div class="wendy-plan-platform-grid" role="group" aria-label="选择发布平台">
+                  <button class="wendy-plan-option selected linkedin" data-wendy-agent-platform="LinkedIn" type="button" aria-pressed="true">
+                    <img class="wendy-social-icon" data-wendy-social-icon="linkedin" src="assets/LinkedIn.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                    <span>LinkedIn</span>
+                  </button>
+                  <button class="wendy-plan-option instagram" data-wendy-agent-platform="Instagram" type="button" aria-pressed="false">
+                    <img class="wendy-social-icon" data-wendy-social-icon="instagram" src="assets/Instagram.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                    <span>Instagram</span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="wendy-plan-card">
+                <header>
+                  <div>
+                    <h2>设定发布目标</h2>
+                    <p>告诉Wendy你想要发关于什么内容的社媒</p>
+                  </div>
+                </header>
+                <label class="wendy-plan-goal" for="wendyPromptInput">
+                  <textarea id="wendyPromptInput" rows="4" maxlength="360" placeholder="例如：发布一条新品上市社媒，强调产品价值、应用场景和独立站访问入口。"></textarea>
+                </label>
+              </section>
+
+              <section class="wendy-plan-card">
+                <header>
+                  <div>
+                    <h2>选择商品信息</h2>
+                    <p>选择本次发布需要引用的商品和资料来源</p>
+                  </div>
+                </header>
+                <div class="wendy-product-picker" id="wendyProductPicker">
+                  <button class="wendy-product-trigger" id="wendyProductTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="wendyProductOptions">
+                    <span class="wendy-product-thumbnail placeholder" aria-hidden="true"><i data-lucide="package-search"></i></span>
+                    <span class="wendy-product-trigger-copy">
+                      <strong>请选择商品</strong>
+                      <small>从商品库中选择本次内容引用的产品</small>
+                    </span>
+                    <i class="wendy-product-chevron" data-lucide="chevrons-up-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="wendy-product-menu" id="wendyProductMenu" hidden>
+                    <div class="wendy-product-options" id="wendyProductOptions" role="listbox" aria-label="选择商品" aria-busy="true">
+                      <div class="wendy-product-status"><i data-lucide="loader-circle" aria-hidden="true"></i><span>正在加载商品信息…</span></div>
+                    </div>
+                  </div>
+                  <input id="wendyPlanProduct" name="wendyPlanProduct" type="hidden" />
+                </div>
+              </section>
+
+              <input id="wendyImageInput" type="file" accept="image/*" aria-label="上传社媒图片素材" multiple hidden />
+              <span class="wendy-upload-status" id="wendyUploadStatus" aria-live="polite"></span>
+
+              <button class="wendy-generate-plan" id="wendyGeneratePlan" type="button">
+                <i data-lucide="send"></i>
+                <span>生成方案</span>
+              </button>
+            </section>
+
+            <section class="wendy-thinking-thread" id="wendyThinkingThread">
+              <section class="wendy-thinking-card" id="wendyThinkingCard" aria-labelledby="wendy-thinking-title">
+                <div class="wendy-thinking-rail" aria-hidden="true">
+                  <i data-lucide="circle-check-big"></i>
+                  <span></span>
+                </div>
+                <div class="wendy-thinking-content">
+                  <button class="wendy-thinking-summary" id="wendyThinkingToggle" type="button" aria-expanded="true" aria-controls="wendyThinkingSteps">
+                    <span id="wendy-thinking-title">Wendy 正在分析社媒内容诉求</span>
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="wendy-thinking-steps" id="wendyThinkingSteps"></div>
+                </div>
+              </section>
+
+              <section class="wendy-thinking-result" id="wendyThinkingResult" hidden>
+                <header>
+                  <div>
+                    <h2>社媒生成方案</h2>
+                    <p>以营销方案为核心，补充必要的生成设置。</p>
+                  </div>
+                </header>
+
+                <section class="wendy-inline-visual" aria-labelledby="wendy-result-visual-title">
+                  <header>
+                    <div>
+                      <span class="wendy-result-label">视觉风格</span>
+                      <h3 id="wendy-result-visual-title">选择适合 <span id="wendyVisualPlatformName">LinkedIn</span> 的画面方向</h3>
+                      <p>选择后将应用到下方营销方案的海报生成。</p>
+                    </div>
+                    <button class="wendy-visual-upload" id="wendyPlanUpload" type="button">
+                      <i data-lucide="upload"></i>
+                      <span>上传自定义参考图</span>
+                    </button>
+                  </header>
+                  <div class="wendy-visual-grid" id="wendyVisualGrid" role="group" aria-label="选择视觉方案"></div>
+                  <article class="wendy-visual-detail" id="wendyVisualDetail" aria-live="polite">
+                    <span class="wendy-visual-detail-label" id="wendyVisualDetailLabel">LinkedIn 推荐</span>
+                    <div>
+                      <strong id="wendyVisualDetailTitle">冷白商业棚拍</strong>
+                      <p id="wendyVisualDetailDescription">高端、可信且清晰的 B2B 产品摄影方向。</p>
+                    </div>
+                  </article>
+                </section>
+
+                <article class="wendy-generation-composer" aria-labelledby="wendy-marketing-title">
+                  <div class="wendy-composer-heading">
+                    <span class="wendy-result-label">营销方案</span>
+                    <label id="wendy-marketing-title" for="wendyMarketingPlan">描述要营销的产品、需要凸显的认证与核心卖点</label>
+                    <p>内容越具体，生成的海报和 Post 越贴近营销目标。</p>
+                  </div>
+
+                  <textarea id="wendyMarketingPlan" rows="7" maxlength="420" required aria-required="true" placeholder="例如：营销「Manual &amp; Electric Pallet Truck」，凸显 2T / 3T / 5T 载重、CE 认证、一体式液压缸与冲压货叉。">营销「Manual &amp; Electric Pallet Truck」，凸显 2T / 3T / 5T 载重、CE 认证、一体式液压缸与冲压货叉。</textarea>
+
+                  <p class="wendy-composer-context"><span id="wendySpecPlatform">LinkedIn</span> · <span id="wendySpecLocations">适用于 Feed、方图、链接卡</span></p>
+
+                  <footer class="wendy-composer-toolbar">
+                    <div class="wendy-composer-controls">
+                      <details class="wendy-composer-menu wendy-compact-menu" id="wendyImageRatioMenu">
+                        <summary aria-label="选择图片规格" aria-describedby="wendySpecLocations">
+                          <i data-lucide="scan" aria-hidden="true"></i>
+                          <span id="wendyImageRatioLabel">图片 4:5</span>
+                          <i data-lucide="chevron-down" aria-hidden="true"></i>
+                        </summary>
+                        <div class="wendy-composer-popover wendy-compact-popover" id="wendyImageRatioOptions" role="listbox" aria-label="图片规格选项"></div>
+                      </details>
+
+                      <details class="wendy-composer-menu wendy-compact-menu" id="wendyLanguageMenu">
+                        <summary aria-label="选择 Post 语言" aria-describedby="wendyLanguageHint">
+                          <i data-lucide="languages" aria-hidden="true"></i>
+                          <span id="wendyLanguageLabel">英语 · en</span>
+                          <i data-lucide="chevron-down" aria-hidden="true"></i>
+                        </summary>
+                        <small id="wendyLanguageHint" class="wendy-sr-only">当前使用英语（en）生成 Post 文案</small>
+                        <div class="wendy-composer-popover wendy-compact-popover wendy-language-popover" id="wendyLanguageOptions" role="listbox" aria-label="Post 语言选项"></div>
+                      </details>
+
+                      <details class="wendy-composer-menu" id="wendyPosterRequirementsMenu">
+                        <summary>
+                          <i data-lucide="list-checks" aria-hidden="true"></i>
+                          <span>海报信息</span>
+                          <small id="wendyPosterRequirementCount">5 项</small>
+                          <i data-lucide="chevron-down" aria-hidden="true"></i>
+                        </summary>
+                        <div class="wendy-composer-popover wendy-poster-popover">
+                          <header>
+                            <strong id="wendy-poster-title">海报必含信息</strong>
+                            <span>必选，至少保留 1 项</span>
+                          </header>
+                          <ul class="wendy-poster-requirements" id="wendyPosterRequirementsList" aria-labelledby="wendy-poster-title"></ul>
+                        </div>
+                      </details>
+
+                    </div>
+
+                    <div class="wendy-composer-submit-group">
+                      <button class="wendy-composer-submit" data-wendy-agent-confirm type="button" aria-label="发送">
+                        <i data-lucide="arrow-up" aria-hidden="true"></i>
+                        <span>发送</span>
+                      </button>
+                      <small>本次预计消耗 289 点</small>
+                    </div>
+                  </footer>
+                </article>
+
+                <div class="wendy-result-notes">
+                  <p id="wendyGenerationSummary"><strong>预计生成：</strong>1 张 LinkedIn 海报（4:5）和 1 套英语 Post 文案。</p>
+                  <p><strong>事实依据：</strong>产品、认证和交付信息仅从上传素材与企业知识库引用；缺失信息不会由 AI 虚构。</p>
+                </div>
+              </section>
+
+              <section class="wendy-post-previews" id="wendyPostPreviews" aria-labelledby="wendy-post-preview-title" hidden>
+                <div class="wendy-single-preview" id="wendySinglePreview"></div>
+                <section class="wendy-image-reprompt" aria-labelledby="wendy-image-reprompt-title">
+                  <label for="wendyImageReprompt" id="wendy-image-reprompt-title">对生成的图片不满意，请告诉Wendy修改建议</label>
+                  <textarea id="wendyImageReprompt" rows="2" maxlength="280" placeholder="例如：让背景更干净，产品放大一些，增加海外仓应用场景"></textarea>
+                  <button id="wendyRegenerateImage" type="button">
+                    <i data-lucide="wand-sparkles"></i>
+                    <span>AI重新生图 <strong id="wendyImageRegenerateCount">0</strong>/8</span>
+                  </button>
+                </section>
+              </section>
+            </section>
+          </div>
+
+        </section>
+
+        <section class="lucas-page" id="lucasPage" aria-labelledby="lucas-title" hidden>
+          <header class="lucas-hero">
+            <div class="lucas-hero-copy">
+              <p class="lucas-kicker">智能体 / 专业建站 Lucas <span>资料待补充</span></p>
+              <h1 id="lucas-title">把企业故事和产品实力，做成一座会获客的网站</h1>
+              <p>Lucas 会先补齐企业信息、产品服务、案例信任与视觉素材，再生成更可信、更能转化的专业网站。</p>
+              <div class="lucas-hero-actions">
+                <button class="lucas-primary" id="lucasUploadHero" type="button"><i data-lucide="image-plus"></i>补充素材</button>
+                <button class="lucas-secondary" id="lucasOpenKnowledge" type="button"><i data-lucide="database"></i>查看企业知识库</button>
+              </div>
+            </div>
+
+            <aside class="lucas-progress-card" aria-label="知识库通过状态">
+              <div>
+                <span>知识库通过模块</span>
+                <strong><b id="lucasPassedCount">0</b> / 4</strong>
+              </div>
+              <div class="lucas-progress-track" aria-hidden="true"><i id="lucasProgressBar"></i></div>
+              <p id="lucasProgressCopy">还有 4 个模块未通过，生成前建议先补齐。</p>
+            </aside>
+          </header>
+
+          <div class="lucas-layout">
+            <section class="lucas-main">
+              <section class="lucas-card lucas-missing-card" aria-labelledby="lucas-missing-title">
+                <header class="lucas-section-header">
+                  <div>
+                    <h2 id="lucas-missing-title">缺失资料</h2>
+                    <p>未通过的模块会影响网站文案准确度、案例可信度或资质引用。</p>
+                  </div>
+                  <button class="lucas-icon-button" id="lucasRefreshAudit" type="button" aria-label="重新检测"><i data-lucide="refresh-cw"></i></button>
+                </header>
+
+                <div class="lucas-check-list" id="lucasCheckList">
+                  <article data-lucas-module="企业信息">
+                    <div><i data-lucide="building-2"></i><strong>企业信息</strong><small>公司介绍、联系方式、品牌口径和企业实力。</small></div>
+                    <button type="button">未提交</button>
+                  </article>
+                  <article data-lucas-module="产品管理">
+                    <div><i data-lucide="package-search"></i><strong>产品管理</strong><small>产品目录、主推产品、应用行业和产品素材。</small></div>
+                    <button class="needed" type="button">需补充</button>
+                  </article>
+                  <article data-lucas-module="客户案例">
+                    <div><i data-lucide="badge-check"></i><strong>客户案例</strong><small>客户案例、公开权限、项目成果与使用场景。</small></div>
+                    <button type="button">未提交</button>
+                  </article>
+                  <article data-lucas-module="资质认证">
+                    <div><i data-lucide="shield-check"></i><strong>资质认证</strong><small>证书、检测报告、合规文件和授权说明。</small></div>
+                    <button type="button">未提交</button>
+                  </article>
+                </div>
+
+                <button class="lucas-upload-zone" id="lucasUploadZone" type="button">
+                  <i data-lucide="upload-cloud"></i>
+                  <span>可上传 banner、工厂、产品、案例等图片素材。图片仅作为当前建站素材记录，尚未保存到企业资料库。</span>
+                </button>
+              </section>
+
+              <section class="lucas-card lucas-builder-card" aria-labelledby="lucas-builder-title">
+                <header class="lucas-section-header">
+                  <div>
+                    <h2 id="lucas-builder-title">Lucas 建站工作流</h2>
+                    <p>补齐资料后，Lucas 会生成站点结构、页面文案、视觉建议和可发布草稿。</p>
+                  </div>
+                  <button class="lucas-primary" id="lucasGenerateSite" type="button"><i data-lucide="wand-sparkles"></i>生成网站草稿</button>
+                </header>
+                <div class="lucas-workflow">
+                  <article><span>01</span><strong>识别企业定位</strong><p>从知识库提取主营行业、品牌优势和目标客户。</p></article>
+                  <article><span>02</span><strong>规划网站结构</strong><p>生成首页、产品页、案例页、关于我们和询盘入口。</p></article>
+                  <article><span>03</span><strong>匹配视觉素材</strong><p>把图片素材分配到 Banner、产品展示和信任背书区域。</p></article>
+                </div>
+              </section>
+            </section>
+
+            <aside class="lucas-side">
+              <section class="lucas-card lucas-package-card" aria-labelledby="lucas-package-title">
+                <header class="lucas-side-header">
+                  <h2 id="lucas-package-title">建站资料包</h2>
+                  <p>以下资料包需要逐项补齐；结构化资料在知识库中维护，图片素材可在本页补充。</p>
+                </header>
+                <div class="lucas-package-grid">
+                  <article><i data-lucide="building-2"></i><strong>企业基础资料</strong><p>公司介绍、联系方式、品牌口径和企业实力。</p></article>
+                  <article><i data-lucide="boxes"></i><strong>产品与服务资料</strong><p>产品目录、主推产品、应用行业和产品素材。</p></article>
+                  <article><i data-lucide="handshake"></i><strong>案例与信任资料</strong><p>客户案例、公开权限、资质证书和检测报告。</p></article>
+                  <article><i data-lucide="images"></i><strong>网站视觉素材</strong><p>Banner、工厂、产品、案例和团队图片。</p></article>
+                </div>
+              </section>
+
+              <section class="lucas-card lucas-assets-card" aria-labelledby="lucas-assets-title">
+                <header class="lucas-side-header compact">
+                  <h2 id="lucas-assets-title">已补充素材</h2>
+                </header>
+                <div class="lucas-asset-summary" id="lucasAssetSummary">
+                  <span>尚未补充建站素材</span>
+                  <strong><b id="lucasAssetCount">0</b> 个文件</strong>
+                </div>
+                <div class="lucas-asset-list" id="lucasAssetList" aria-live="polite"></div>
+              </section>
+
+              <section class="lucas-card lucas-preview-card" aria-labelledby="lucas-preview-title">
+                <header class="lucas-side-header compact">
+                  <h2 id="lucas-preview-title">生成预览</h2>
+                  <span id="lucasPreviewStatus">等待资料</span>
+                </header>
+                <div class="lucas-site-preview">
+                  <div class="lucas-preview-browser">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="lucas-preview-hero">
+                    <strong>首页 Banner</strong>
+                    <p id="lucasPreviewCopy">资料补齐后，Lucas 会在这里生成首页首屏文案和素材建议。</p>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="lucas-material-modal" id="lucasMaterialModal" role="dialog" aria-modal="true" aria-labelledby="lucas-material-title" hidden>
+          <div class="lucas-modal-panel">
+            <header class="lucas-modal-header">
+              <div>
+                <h2 id="lucas-material-title">补充建站素材</h2>
+                <p>为专业建站补充图片素材。建议按用途标注类型，便于后续生成网站时分配到 Banner、产品展示、案例背书或企业实力区域。</p>
+              </div>
+              <button class="lucas-modal-close" id="lucasMaterialClose" type="button" aria-label="关闭补充素材弹窗"><i data-lucide="x"></i></button>
+            </header>
+
+            <div class="lucas-modal-body">
+              <div class="lucas-material-chips" role="group" aria-label="常用素材类型">
+                <button type="button" data-material-type="Banner 图">Banner 图</button>
+                <button type="button" data-material-type="工厂 / 办公实拍图">工厂 / 办公实拍图</button>
+                <button type="button" data-material-type="产品合集图">产品合集图</button>
+                <button type="button" data-material-type="案例现场图">案例现场图</button>
+                <button type="button" data-material-type="团队 / 展会图">团队 / 展会图</button>
+              </div>
+
+              <label class="lucas-material-field">
+                <span>素材类型</span>
+                <input id="lucasMaterialType" type="text" placeholder="例如：Banner 图 / 实拍图 / 产品合集图" />
+              </label>
+
+              <label class="lucas-file-drop">
+                <span>请选择图片文件。可以一次上传多张，同一批图片会使用上方填写的素材类型。</span>
+                <input id="lucasMaterialFiles" type="file" accept="image/*" multiple />
+                <strong><i data-lucide="upload-cloud"></i>选择文件</strong>
+                <small id="lucasFileSummary">未选择任何文件</small>
+              </label>
+            </div>
+
+            <footer class="lucas-modal-footer">
+              <button class="lucas-secondary" id="lucasMaterialCancel" type="button">取消</button>
+              <button class="lucas-primary" id="lucasMaterialSave" type="button">保存素材</button>
+            </footer>
+          </div>
+        </section>
+
+        <section class="core-page ontology-page" id="ontologyPage" aria-labelledby="ontology-title" hidden>
+          <div class="ontology-container">
+            <header class="ontology-page-header">
+              <div>
+                <h1 id="ontology-title">企业本体</h1>
+                <p>集中查看 OntoZ 对企业业务、产品与市场知识的理解</p>
+              </div>
+              <span class="ontology-updated"><i data-lucide="clock-3"></i>最近更新：2026年7月30日</span>
+            </header>
+
+            <section class="ontology-card ontology-score-card" aria-labelledby="ontology-score-title">
+              <div class="ontology-gauge-column">
+                <div class="ontology-gauge" role="img" aria-label="企业本体得分 82 分，满分 100 分">
+                  <div class="ontology-gauge-value"><strong>82</strong><span>/ 100</span></div>
+                </div>
+                <p class="ontology-score-level">理解良好</p>
+              </div>
+              <div class="ontology-score-content">
+                <p class="ontology-eyebrow">企业本体得分</p>
+                <h2 id="ontology-score-title">OntoZ 对企业的理解程度</h2>
+                <p class="ontology-summary">已能较准确理解企业的核心业务、产品能力与目标市场，可支持智能体开展日常获客与营销工作。</p>
+                <div class="ontology-dimensions" aria-label="企业本体得分维度">
+                  <div class="ontology-dimension">
+                    <header><span>业务信息</span><strong>92%</strong></header>
+                    <div class="ontology-progress" role="progressbar" aria-label="业务信息完整度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92"><span style="--progress: 92%"></span></div>
+                  </div>
+                  <div class="ontology-dimension">
+                    <header><span>产品知识</span><strong>84%</strong></header>
+                    <div class="ontology-progress" role="progressbar" aria-label="产品知识完整度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><span style="--progress: 84%"></span></div>
+                  </div>
+                  <div class="ontology-dimension">
+                    <header><span>市场认知</span><strong>70%</strong></header>
+                    <div class="ontology-progress" role="progressbar" aria-label="市场认知完整度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span style="--progress: 70%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="ontology-card ontology-section" aria-labelledby="company-profile-title">
+              <header class="ontology-section-header">
+                <div>
+                  <h2 id="company-profile-title">企业简介</h2>
+                  <p>从企业资料与公开信息中识别的基础档案</p>
+                </div>
+                <span class="ontology-verified"><i data-lucide="badge-check"></i>核心信息已核验</span>
+              </header>
+              <dl class="company-facts">
+                <div class="company-fact"><dt>公司名称</dt><dd>NOX Robotics Ltd.</dd></div>
+                <div class="company-fact"><dt>官网</dt><dd><a href="https://noxrobotics.ai" target="_blank" rel="noreferrer">noxrobotics.ai<i data-lucide="external-link"></i></a></dd></div>
+                <div class="company-fact"><dt>国家 / 地区</dt><dd>新加坡</dd></div>
+                <div class="company-fact"><dt>成立年份</dt><dd>2021</dd></div>
+                <div class="company-fact"><dt>公司类型</dt><dd>私营企业</dd></div>
+                <div class="company-fact"><dt>员工人数</dt><dd>201–500 人</dd></div>
+              </dl>
+              <div class="company-description">
+                <h3>公司简介</h3>
+                <p>NOX Robotics 专注于面向制造、仓储与设施巡检场景的通用人形机器人及具身智能解决方案，通过开放集成能力帮助企业将感知、决策与执行接入真实业务流程。</p>
+              </div>
+            </section>
+
+            <section class="ontology-card ontology-section" aria-labelledby="ontology-modules-title">
+              <header class="ontology-section-header">
+                <div>
+                  <h2 id="ontology-modules-title">本体功能模块</h2>
+                  <p>按业务场景组织企业知识，为各智能体提供统一依据</p>
+                </div>
+              </header>
+              <div class="ontology-module-grid">
+                <a class="ontology-module buyer" href="#ontology/buyer-search-strategy" data-ontology-module="买家搜索策略" data-ontology-ready="true">
+                  <span class="ontology-module-icon"><i data-lucide="scan-search"></i></span>
+                  <h3>买家搜索策略</h3>
+                  <p class="ontology-module-count">12 套策略</p>
+                  <p class="ontology-module-description">沉淀目标市场、买家画像、搜索条件和线索判断规则，让 Zoe 更准确地定位潜在客户。</p>
+                  <footer><span>更新于 2 天前</span><span class="ontology-module-action">查看模块<i data-lucide="arrow-right"></i></span></footer>
+                </a>
+                <a class="ontology-module graph" href="#ontology/industry-knowledge-graph" data-ontology-module="行业知识图谱">
+                  <span class="ontology-module-icon"><i data-lucide="network"></i></span>
+                  <h3>行业知识图谱</h3>
+                  <p class="ontology-module-count">386 个实体</p>
+                  <p class="ontology-module-description">连接行业、应用场景、产品能力、标准认证与竞争关系，形成可追溯的业务知识网络。</p>
+                  <footer><span>更新于昨天</span><span class="ontology-module-action">查看模块<i data-lucide="arrow-right"></i></span></footer>
+                </a>
+                <a class="ontology-module knowledge" href="#ontology/enterprise-knowledge-base" data-ontology-module="企业知识库">
+                  <span class="ontology-module-icon"><i data-lucide="library-big"></i></span>
+                  <h3>企业知识库</h3>
+                  <p class="ontology-module-count">128 份资料</p>
+                  <p class="ontology-module-description">统一管理产品手册、客户案例、FAQ、品牌资料与销售素材，确保团队使用同一版本。</p>
+                  <footer><span>更新于 3 小时前</span><span class="ontology-module-action">查看模块<i data-lucide="arrow-right"></i></span></footer>
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="core-page buyer-strategy-page" id="buyerStrategyPage" aria-labelledby="buyer-strategy-title" hidden>
+          <div class="buyer-strategy-container">
+            <nav class="buyer-strategy-breadcrumb" aria-label="买家搜索策略路径">
+              <a href="#ontology"><i data-lucide="arrow-left"></i>返回企业本体</a>
+              <span aria-hidden="true">/</span>
+              <span>买家搜索策略</span>
+            </nav>
+
+            <header class="buyer-strategy-header">
+              <div>
+                <p class="buyer-strategy-eyebrow">企业本体 · 买家理解</p>
+                <h1 id="buyer-strategy-title">买家搜索策略</h1>
+                <p>从买家画像出发，逐层定义搜索关键词、主营业务与产业链身份，让潜在买家搜索更准确、更可解释。</p>
+              </div>
+              <div class="buyer-strategy-header-actions">
+                <a class="buyer-strategy-validation-entry" href="#ontology/buyer-search-strategy/keyword-validation">
+                  <i data-lucide="search-check"></i>
+                  搜索词验证
+                </a>
+                <div class="buyer-strategy-meta">
+                  <span><i data-lucide="git-branch"></i>策略版本 v3.2</span>
+                  <span><i data-lucide="clock-3"></i>更新于 2 天前</span>
+                </div>
+              </div>
+            </header>
+
+            <section class="buyer-strategy-overview" aria-label="图谱规模">
+              <article><span>第一层级</span><strong>3</strong><p>买家画像</p></article>
+              <article><span>第二层级</span><strong>9</strong><p>搜索关键词</p></article>
+              <article><span>第三层级</span><strong>15</strong><p>主营 / 排除业务</p></article>
+              <article><span>第四层级</span><strong>15</strong><p>产业链身份</p></article>
+            </section>
+
+            <section class="buyer-graph-card" aria-labelledby="buyer-graph-title">
+              <header class="buyer-graph-toolbar">
+                <div>
+                  <h2 id="buyer-graph-title">买家策略图谱</h2>
+                  <p>选择节点查看关系说明，或突出查看包含与排除条件</p>
+                </div>
+                <div class="buyer-graph-filters" role="group" aria-label="图谱关系筛选">
+                  <button class="active" type="button" data-graph-filter="all" aria-pressed="true">全部关系</button>
+                  <button type="button" data-graph-filter="include" aria-pressed="false"><span class="filter-dot include"></span>只看包含</button>
+                  <button type="button" data-graph-filter="exclude" aria-pressed="false"><span class="filter-dot exclude"></span>只看排除</button>
+                </div>
+              </header>
+
+              <section class="buyer-graph-focus" aria-live="polite" aria-atomic="true">
+                <span class="buyer-graph-focus-icon"><i data-lucide="focus"></i></span>
+                <div>
+                  <p id="buyerGraphFocusLevel">第一层级 · 买家画像</p>
+                  <h3 id="buyerGraphFocusTitle">工业制造企业</h3>
+                  <span id="buyerGraphFocusDescription">具备真实生产场景，希望通过柔性自动化和人机协作提升效率的制造企业。</span>
+                </div>
+              </section>
+
+              <p class="buyer-graph-swipe-hint"><i data-lucide="move-horizontal"></i>左右滑动查看完整四层关系</p>
+
+              <div class="buyer-graph-scroll" tabindex="0" aria-label="买家搜索策略四层图谱，可横向滚动">
+                <div class="buyer-graph-canvas" id="buyerGraphCanvas" data-filter="all">
+                  <header class="buyer-graph-levels" aria-hidden="true">
+                    <div><span>01</span><strong>买家画像</strong><small>目标客户是谁</small></div>
+                    <div><span>02</span><strong>买家搜索关键词</strong><small>如何找到他们</small></div>
+                    <div><span>03</span><strong>主营产品 / 业务</strong><small>经营什么</small></div>
+                    <div><span>04</span><strong>产业链身份</strong><small>处于什么位置</small></div>
+                  </header>
+
+                  <div class="buyer-graph-lanes">
+                    <article class="buyer-graph-lane active" data-graph-lane="manufacturing">
+                      <div class="buyer-graph-stage profile-stage">
+                        <button class="buyer-graph-node profile-node selected" type="button" data-graph-node data-node-level="第一层级 · 买家画像" data-node-title="工业制造企业" data-node-description="具备真实生产场景，希望通过柔性自动化和人机协作提升效率的制造企业。" aria-pressed="true">
+                          <span class="node-icon"><i data-lucide="factory"></i></span>
+                          <span><strong>工业制造企业</strong><small>柔性生产 · 质量检测</small></span>
+                        </button>
+                      </div>
+                      <div class="buyer-graph-stage keyword-stage">
+                        <button class="buyer-graph-node keyword-node" type="button" data-graph-node data-node-level="第二层级 · 买家搜索关键词" data-node-title="工业制造搜索词" data-node-description="使用买家常用的英文行业词组合，搜索正在关注人形机器人、柔性自动化和视觉质检的制造企业。" aria-pressed="false">
+                          <span class="node-label">搜索关键词</span>
+                          <span class="keyword-chip">humanoid robot manufacturing</span>
+                          <span class="keyword-chip">flexible automation</span>
+                          <span class="keyword-chip">robotic visual inspection</span>
+                        </button>
+                      </div>
+                      <div class="buyer-graph-stage relation-stage">
+                        <div class="buyer-graph-node-stack">
+                          <button class="buyer-graph-node relation-node include-node" type="button" data-graph-node data-relation="include" data-node-level="第三层级 · 应包含业务" data-node-title="工业自动化相关业务" data-node-description="这些业务表明企业具有生产自动化、柔性改造或视觉质检场景，是 NOX 的高相关买家。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-check-big"></i>应包含</span>
+                            <span class="node-tags"><b>工业自动化集成</b><b>生产线柔性改造</b><b>机器视觉质检</b></span>
+                          </button>
+                          <button class="buyer-graph-node relation-node exclude-node" type="button" data-graph-node data-relation="exclude" data-node-level="第三层级 · 需排除业务" data-node-title="非工业机器人业务" data-node-description="家用服务机器人和纯软件 RPA 缺少目标工业应用场景，需要从结果中排除。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-x"></i>需排除</span>
+                            <span class="node-tags"><b>家用服务机器人</b><b>纯软件 RPA</b></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="buyer-graph-stage identity-stage">
+                        <div class="buyer-graph-node-stack">
+                          <button class="buyer-graph-node relation-node include-node" type="button" data-graph-node data-relation="include" data-node-level="第四层级 · 应包含身份" data-node-title="具备采购或集成能力" data-node-description="终端制造商、方案集成商和工程承包商具备真实应用场景或项目采购能力。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-check-big"></i>应包含</span>
+                            <span class="node-tags"><b>终端制造商</b><b>自动化方案集成商</b><b>工厂工程承包商</b></span>
+                          </button>
+                          <button class="buyer-graph-node relation-node exclude-node" type="button" data-graph-node data-relation="exclude" data-node-level="第四层级 · 需排除身份" data-node-title="缺少终端决策能力" data-node-description="零部件贸易商和培训媒体机构通常不拥有机器人项目的最终采购决策权。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-x"></i>需排除</span>
+                            <span class="node-tags"><b>机器人零部件贸易商</b><b>培训 / 媒体机构</b></span>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="buyer-graph-lane" data-graph-lane="warehouse">
+                      <div class="buyer-graph-stage profile-stage">
+                        <button class="buyer-graph-node profile-node" type="button" data-graph-node data-node-level="第一层级 · 买家画像" data-node-title="仓储物流运营商" data-node-description="拥有仓库、履约中心或内部物流场景，需要提升拣选、搬运与补货效率的企业。" aria-pressed="false">
+                          <span class="node-icon"><i data-lucide="warehouse"></i></span>
+                          <span><strong>仓储物流运营商</strong><small>拣选 · 搬运 · 补货</small></span>
+                        </button>
+                      </div>
+                      <div class="buyer-graph-stage keyword-stage">
+                        <button class="buyer-graph-node keyword-node" type="button" data-graph-node data-node-level="第二层级 · 买家搜索关键词" data-node-title="仓储物流搜索词" data-node-description="围绕仓内自动化、箱件拣选和人形机器人应用进行搜索，避免泛物流关键词带来的噪声。" aria-pressed="false">
+                          <span class="node-label">搜索关键词</span>
+                          <span class="keyword-chip">warehouse humanoid robot</span>
+                          <span class="keyword-chip">intralogistics automation</span>
+                          <span class="keyword-chip">case picking robot</span>
+                        </button>
+                      </div>
+                      <div class="buyer-graph-stage relation-stage">
+                        <div class="buyer-graph-node-stack">
+                          <button class="buyer-graph-node relation-node include-node" type="button" data-graph-node data-relation="include" data-node-level="第三层级 · 应包含业务" data-node-title="仓内运营相关业务" data-node-description="仓储运营、电商履约和内部物流自动化能够提供清晰、可测量的人形机器人应用任务。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-check-big"></i>应包含</span>
+                            <span class="node-tags"><b>仓储运营</b><b>电商履约</b><b>内部物流自动化</b></span>
+                          </button>
+                          <button class="buyer-graph-node relation-node exclude-node" type="button" data-graph-node data-relation="exclude" data-node-level="第三层级 · 需排除业务" data-node-title="非仓内应用业务" data-node-description="末端配送和家庭搬运的环境、产品形态与企业级仓内机器人需求不同。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-x"></i>需排除</span>
+                            <span class="node-tags"><b>快递末端配送</b><b>家庭搬运</b></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="buyer-graph-stage identity-stage">
+                        <div class="buyer-graph-node-stack">
+                          <button class="buyer-graph-node relation-node include-node" type="button" data-graph-node data-relation="include" data-node-level="第四层级 · 应包含身份" data-node-title="仓储资产运营方" data-node-description="仓库运营方、第三方物流企业和履约中心直接管理仓内流程并拥有自动化预算。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-check-big"></i>应包含</span>
+                            <span class="node-tags"><b>仓库运营方</b><b>第三方物流企业</b><b>电商履约中心</b></span>
+                          </button>
+                          <button class="buyer-graph-node relation-node exclude-node" type="button" data-graph-node data-relation="exclude" data-node-level="第四层级 · 需排除身份" data-node-title="非场景所有者" data-node-description="设备零售商和货代经纪通常不直接运营仓内流程，不是优先目标。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-x"></i>需排除</span>
+                            <span class="node-tags"><b>物流设备零售商</b><b>货代经纪</b></span>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="buyer-graph-lane" data-graph-lane="facility">
+                      <div class="buyer-graph-stage profile-stage">
+                        <button class="buyer-graph-node profile-node" type="button" data-graph-node data-node-level="第一层级 · 买家画像" data-node-title="设施管理服务商" data-node-description="负责园区、厂房或公共设施巡检与资产运维，希望提高覆盖率和报告一致性的企业。" aria-pressed="false">
+                          <span class="node-icon"><i data-lucide="building-2"></i></span>
+                          <span><strong>设施管理服务商</strong><small>巡检 · 运维 · 报告</small></span>
+                        </button>
+                      </div>
+                      <div class="buyer-graph-stage keyword-stage">
+                        <button class="buyer-graph-node keyword-node" type="button" data-graph-node data-node-level="第二层级 · 买家搜索关键词" data-node-title="设施巡检搜索词" data-node-description="围绕自主巡检、设施机器人和预测性维护搜索拥有真实运维场景的企业。" aria-pressed="false">
+                          <span class="node-label">搜索关键词</span>
+                          <span class="keyword-chip">facility inspection robot</span>
+                          <span class="keyword-chip">autonomous inspection</span>
+                          <span class="keyword-chip">predictive maintenance</span>
+                        </button>
+                      </div>
+                      <div class="buyer-graph-stage relation-stage">
+                        <div class="buyer-graph-node-stack">
+                          <button class="buyer-graph-node relation-node include-node" type="button" data-graph-node data-relation="include" data-node-level="第三层级 · 应包含业务" data-node-title="设施资产运维业务" data-node-description="设施巡检、资产运维和园区管理拥有标准路线、观察任务和结构化报告需求。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-check-big"></i>应包含</span>
+                            <span class="node-tags"><b>设施巡检</b><b>资产运维</b><b>工业园区管理</b></span>
+                          </button>
+                          <button class="buyer-graph-node relation-node exclude-node" type="button" data-graph-node data-relation="exclude" data-node-level="第三层级 · 需排除业务" data-node-title="非企业设施业务" data-node-description="消费级摄像头和清洁家政与企业设施巡检的任务深度和采购逻辑不同。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-x"></i>需排除</span>
+                            <span class="node-tags"><b>消费级安防摄像头</b><b>清洁家政</b></span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="buyer-graph-stage identity-stage">
+                        <div class="buyer-graph-node-stack">
+                          <button class="buyer-graph-node relation-node include-node" type="button" data-graph-node data-relation="include" data-node-level="第四层级 · 应包含身份" data-node-title="设施运营与管理方" data-node-description="设施管理公司、公用事业运营商和园区业主对巡检任务与资产结果负责。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-check-big"></i>应包含</span>
+                            <span class="node-tags"><b>设施管理公司</b><b>公用事业运营商</b><b>工业园区业主</b></span>
+                          </button>
+                          <button class="buyer-graph-node relation-node exclude-node" type="button" data-graph-node data-relation="exclude" data-node-level="第四层级 · 需排除身份" data-node-title="缺少设施运营职责" data-node-description="物业中介和设备耗材供应商通常不负责设施巡检流程与自动化投入。" aria-pressed="false">
+                            <span class="node-relation-label"><i data-lucide="circle-x"></i>需排除</span>
+                            <span class="node-tags"><b>物业中介</b><b>设备耗材供应商</b></span>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="core-page keyword-validation-page" id="keywordValidationPage" aria-labelledby="keyword-validation-title" hidden>
+          <div class="keyword-validation-container">
+            <nav class="keyword-validation-breadcrumb" aria-label="搜索词验证路径">
+              <a href="#ontology">企业本体</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <a href="#ontology/buyer-search-strategy">买家搜索策略</a>
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+              <span>搜索词验证</span>
+            </nav>
+
+            <section class="keyword-search-card" aria-labelledby="keyword-validation-title">
+              <header class="keyword-search-heading">
+                <div>
+                  <h1 id="keyword-validation-title">搜索词验证</h1>
+                  <p>试搜关键词并查看企业结果，验证搜索词是否能准确找到目标买家。</p>
+                </div>
+                <div class="keyword-search-actions">
+                  <button class="keyword-history-button" id="keywordHistoryButton" type="button" aria-haspopup="dialog" aria-controls="keywordHistoryDrawer" aria-expanded="false">
+                    <i data-lucide="history" aria-hidden="true"></i>
+                    历史记录
+                    <span class="keyword-history-count" id="keywordHistoryCount" aria-label="0 条历史记录" hidden>0</span>
+                  </button>
+                  <button class="keyword-configure-button" id="keywordConfigureButton" type="button" hidden>
+                    配置搜索词至画像
+                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </header>
+              <form class="keyword-search-form" id="keywordSearchForm">
+                <label class="keyword-search-input">
+                  <i data-lucide="search" aria-hidden="true"></i>
+                  <input id="keywordSearchInput" type="search" autocomplete="off" placeholder="输入买家搜索关键词，如 Solar energy" aria-label="输入搜索关键词" />
+                </label>
+                <button class="keyword-search-submit" id="keywordSearchSubmit" type="submit">
+                  <span>开始搜索</span>
+                  <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+              </form>
+              <div class="keyword-mock-cases" aria-label="快速情景">
+                <span>快速情景：</span>
+                <button type="button" data-keyword-mock="duplicate"><i data-lucide="copy-check"></i>重复搜索词</button>
+                <button type="button" data-keyword-mock="empty"><i data-lucide="file-x-2"></i>空结果</button>
+              </div>
+            </section>
+
+            <section class="keyword-zoe-prompt" id="keywordZoePrompt" aria-labelledby="keyword-zoe-title" hidden>
+              <span class="keyword-zoe-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+              <div>
+                <h2 id="keyword-zoe-title">让 Zoe 自动判断客户信息</h2>
+                <p>本次搜索所有的“待判定”都交由 Zoe 进行后续的匹配。</p>
+              </div>
+              <button id="keywordZoeConfirm" type="button">
+                确认交给 Zoe
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </section>
+
+            <section class="keyword-results-card" aria-labelledby="keyword-results-title">
+              <header class="keyword-results-header" id="keywordResultsHeader" hidden>
+                <div>
+                  <h2 id="keyword-results-title">搜索结果</h2>
+                  <p id="keywordResultsSummary">共找到 20 家企业</p>
+                </div>
+                <div class="keyword-result-counts" id="keywordResultCounts" aria-label="结果类型统计"></div>
+              </header>
+              <div class="keyword-results" id="keywordResults" aria-live="polite" aria-busy="false">
+                <div class="keyword-empty-state keyword-initial-state">
+                  <span class="keyword-empty-icon"><i data-lucide="search-check" aria-hidden="true"></i></span>
+                  <h2>试搜一个关键词</h2>
+                  <p>每次返回 20 家企业，先验证搜索质量，再配置到买家画像。</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="keyword-modal" id="keywordDuplicateModal" role="dialog" aria-modal="true" aria-labelledby="keyword-duplicate-title" aria-hidden="true" hidden>
+          <button class="keyword-modal-backdrop" type="button" data-close-keyword-modal aria-label="关闭弹窗"></button>
+          <div class="keyword-modal-panel">
+            <header>
+              <h2 id="keyword-duplicate-title">该词已在画像中</h2>
+              <button type="button" data-close-keyword-modal aria-label="关闭"><i data-lucide="x" aria-hidden="true"></i></button>
+            </header>
+            <p id="keywordDuplicateDescription"></p>
+            <footer>
+              <button class="keyword-modal-secondary" type="button" data-close-keyword-modal>取消</button>
+              <button class="keyword-modal-primary" id="keywordDuplicateContinue" type="button">继续搜索</button>
+            </footer>
+          </div>
+        </section>
+
+        <section class="keyword-modal" id="keywordConfigureModal" role="dialog" aria-modal="true" aria-labelledby="keyword-configure-title" aria-hidden="true" hidden>
+          <button class="keyword-modal-backdrop" type="button" data-close-keyword-modal aria-label="关闭弹窗"></button>
+          <div class="keyword-modal-panel">
+            <header>
+              <h2 id="keyword-configure-title">配置搜索词至画像</h2>
+              <button type="button" data-close-keyword-modal aria-label="关闭"><i data-lucide="x" aria-hidden="true"></i></button>
+            </header>
+            <label class="keyword-persona-field">
+              <span>请选择具体配置到哪个画像</span>
+              <span class="keyword-persona-select">
+                <select id="keywordPersonaSelect">
+                  <option value="">选择买家画像</option>
+                  <option value="工业制造企业">工业制造企业</option>
+                  <option value="仓储物流运营商">仓储物流运营商</option>
+                  <option value="设施管理服务商">设施管理服务商</option>
+                </select>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </span>
+            </label>
+            <footer>
+              <button class="keyword-modal-secondary" type="button" data-close-keyword-modal>取消</button>
+              <button class="keyword-modal-primary" id="keywordConfigureConfirm" type="button" disabled>确认配置</button>
+            </footer>
+          </div>
+        </section>
+
+        <section class="keyword-history-drawer" id="keywordHistoryDrawer" role="dialog" aria-modal="true" aria-labelledby="keyword-history-title" aria-hidden="true" hidden>
+          <button class="keyword-history-backdrop" type="button" data-close-keyword-history aria-label="关闭搜索历史"></button>
+          <aside class="keyword-history-panel" tabindex="-1">
+            <header>
+              <div>
+                <h2 id="keyword-history-title">搜索历史</h2>
+                <p>查看并重新打开之前的搜索结果</p>
+              </div>
+              <button type="button" data-close-keyword-history aria-label="关闭搜索历史"><i data-lucide="x" aria-hidden="true"></i></button>
+            </header>
+            <div class="keyword-history-columns" aria-hidden="true">
+              <span>搜索词</span>
+              <span>搜索时间</span>
+              <span>操作</span>
+            </div>
+            <div class="keyword-history-list" id="keywordHistoryList"></div>
+          </aside>
+        </section>
+
+        <section class="core-page dashboard-page" id="dashboardPage" aria-labelledby="core-dashboard-title" hidden>
+          <div class="core-grid">
+            <div class="core-main">
+              <section class="core-card account-overview">
+                <h1 id="core-dashboard-title">账号总览</h1>
+                <div class="overview-stats" aria-label="账号总览指标">
+                  <article><span>AI获客</span><strong>13,477</strong><small>全量 100%</small></article>
+                  <article><span>触达</span><strong>10,892</strong><small>转化率 92%</small></article>
+                  <article><span>询盘</span><strong>7,241</strong><small>转化率 78%</small></article>
+                  <article><span>报价</span><strong>15,821</strong><small>转化率 21%</small></article>
+                  <article><span>成交</span><strong>15,821</strong><small>转化率 12%</small></article>
+                </div>
+              </section>
+
+              <section class="core-card acquisition-card">
+                <header class="section-title-row">
+                  <h2>新增获客成果</h2>
+                  <div class="period-toggle" role="group" aria-label="时间范围">
+                    <button class="active" type="button">7 天</button>
+                    <button type="button">30 天</button>
+                  </div>
+                </header>
+                <div class="filter-row">
+                  <button type="button">产品线 <i data-lucide="chevron-down"></i></button>
+                  <button type="button">买家画像 <i data-lucide="chevron-down"></i></button>
+                  <button type="button">目标国家 <i data-lucide="chevron-down"></i></button>
+                </div>
+                <div class="bar-chart" aria-label="Top 10 Products by Revenue">
+                  <div><span>Powder</span><i style="--a:45%;--b:58%;--c:76%"></i></div>
+                  <div><span>Mascara</span><i style="--a:40%;--b:54%;--c:72%"></i></div>
+                  <div><span>Lip gloss</span><i style="--a:46%;--b:64%;--c:69%"></i></div>
+                  <div><span>Foundation</span><i style="--a:42%;--b:57%;--c:66%"></i></div>
+                  <div><span>Eyeliner</span><i style="--a:48%;--b:60%;--c:63%"></i></div>
+                  <div><span>Eyeshadows</span><i style="--a:38%;--b:50%;--c:59%"></i></div>
+                  <div><span>Pomade</span><i style="--a:36%;--b:47%;--c:55%"></i></div>
+                  <div><span>Rouge</span><i style="--a:34%;--b:43%;--c:51%"></i></div>
+                </div>
+                <footer class="mini-metrics">
+                  <div><span>定位并分析精准客户</span><strong>13,477 点数</strong></div>
+                  <div><span>高阶触达</span><strong>10,487 点数</strong></div>
+                  <div><span>触达客户</span><strong>7,487 点数</strong></div>
+                </footer>
+              </section>
+
+              <section class="core-card buyer-ranking">
+                <h2>买家画像排行</h2>
+                <table>
+                  <thead><tr><th></th><th>精准客户</th><th>触达</th><th>询盘</th><th>报价</th><th>成交</th></tr></thead>
+                  <tbody>
+                    <tr><td><b class="rank hot">1</b> 宠物主粮经销商</td><td>4,321 个</td><td>3,372</td><td>1,321</td><td>321</td><td>21</td></tr>
+                    <tr><td><b class="rank warm">2</b> 宠物店</td><td>3,387 个</td><td>3,387</td><td>1,087</td><td>387</td><td>87</td></tr>
+                    <tr><td><b class="rank">3</b> 宠物医院</td><td>3,132 个</td><td>2,422</td><td>832</td><td>132</td><td>32</td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </div>
+
+            <aside class="core-side">
+              <section class="core-card zoe-progress">
+                <h2>ZOE工作进展</h2>
+                <p>ZOE的脚步跑遍了 23 个国家，分析了103,424家公司，定位13,477家精准客户，挖掘到了32,923位高质量联系人，已建立74个AI触达任务</p>
+                <div class="side-stat-grid">
+                  <div><span>工作时长</span><strong>3477h</strong></div>
+                  <div><span>分析数据</span><strong>8,982,484,742</strong></div>
+                  <div><span>全量新客数</span><strong>54,877</strong></div>
+                  <div><span>精准联系方式</span><strong>32,923</strong></div>
+                  <div><span>全量发信数</span><strong>5,247,778</strong></div>
+                </div>
+              </section>
+
+              <section class="core-card team-card">
+                <h2>您的团队</h2>
+                <div class="team-member"><header><strong>王羽凡</strong><span>子账号</span></header><div><span>线索数量 123</span><span>询盘响应 22min</span></div><p>线索分配规则 美国 新西兰 印度 加拿大</p><div><span>触达公司 15,523</span><span>询盘数量 265</span></div></div>
+                <div class="team-member"><header><strong>Elsa</strong><span>子账号</span></header><div><span>线索数量 123</span><span>询盘响应 22min</span></div><p>线索分配规则 美国 新西兰 印度 加拿大</p><div><span>触达公司 15,523</span><span>询盘数量 265</span></div></div>
+                <div class="team-member"><header><strong>Cathy</strong><span>子账号</span></header><div><span>线索数量 123</span><span>22min</span></div><p>线索分配规则 美国 新西兰 印度 加拿大</p><div><span>触达公司 15,523</span><span>询盘数量 265</span></div></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="core-page customers-page" id="customersPage" aria-labelledby="customers-title" hidden>
+          <header class="list-page-header">
+            <h1 id="customers-title">客户池</h1>
+            <button class="soft-button" type="button"><i data-lucide="download"></i>导入</button>
+          </header>
+          <div class="customer-summary" aria-label="客户池指标">
+            <article><span>新客全量池</span><strong>69,881</strong></article>
+            <article><span>高质量线索池</span><strong>8,714</strong></article>
+            <article><span>触达客户</span><strong>352</strong></article>
+            <article><span>询盘客户</span><strong>245</strong></article>
+            <article><span>报价客户</span><strong>73</strong></article>
+            <article><span>成交客户</span><strong>69,881</strong></article>
+          </div>
+          <div class="customer-toolbar">
+            <label><i data-lucide="search"></i><input type="search" placeholder="公司名称/公司简介/搜索词" /></label>
+            <button type="button"><i data-lucide="funnel"></i>筛选</button>
+            <button type="button"><i data-lucide="arrow-down-up"></i>匹配度</button>
+          </div>
+          <p class="selection-line"><span></span>已选择 0 条数据</p>
+          <div class="lead-list" id="leadList"></div>
+          <footer class="pagination"><button type="button" aria-label="上一页"><i data-lucide="chevron-left"></i></button><span>1</span><strong>2</strong><span>3</span><span>...</span><button type="button" aria-label="下一页"><i data-lucide="chevron-right"></i></button></footer>
+
+          <section class="customer-detail-drawer" id="customerDetailDrawer" role="dialog" aria-modal="true" aria-labelledby="customer-detail-title" aria-hidden="true" hidden>
+            <button class="customer-detail-backdrop" type="button" data-close-customer-detail aria-label="关闭客户详情"></button>
+            <article class="customer-detail-panel" tabindex="-1">
+              <header class="customer-detail-header">
+                <h2 id="customer-detail-title">客户详情</h2>
+                <button class="customer-detail-close" id="closeCustomerDetail" type="button" aria-label="关闭客户详情"><i data-lucide="x"></i></button>
+              </header>
+              <div class="customer-detail-body" id="customerDetailBody"></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="agent-page zoe-page" id="zoePage" aria-labelledby="zoe-title" hidden>
+          <article class="agent-flow-card">
+            <header><span></span><h1 id="zoe-title">找客户</h1><div><button type="button" aria-label="查看任务"><i data-lucide="clipboard-list"></i></button><button type="button" aria-label="重新生成"><i data-lucide="rotate-cw"></i></button></div></header>
+            <div class="agent-flow-body">
+              <ol class="step-anchor"><li class="active">选择公司产品线</li><li>确认买家画像</li><li>分配标注负责人</li><li>确认目标国家</li><li>确认触达设置</li></ol>
+              <div class="flow-content">
+                <section class="form-bubble">
+                  <label>公司产品线<input value="锂电池" aria-label="公司产品线" /></label>
+                  <button type="button">确认</button>
+                </section>
+              </div>
+            </div>
+          </article>
+          <aside class="assistant-pane">
+            <header><h2>Zoe助手</h2><button type="button" aria-label="收起 Zoe 助手"><i data-lucide="panel-right-close"></i></button></header>
+            <div class="assistant-note">
+              <i data-lucide="circle-check-big"></i>
+              <div><strong>产品线信息</strong><p>好的，我来初始化公司的产品线信息<br><br>我注意到查询到 6 个产品线，接下来让我逐一分析它们的特性<br><br>了解这些产品线后，我将为您构建一个清晰的产品战略<br><br>最后，整理出每条产品线的优势和市场定位</p></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="agent-page leo-page" id="leoPage" aria-labelledby="leo-title" hidden>
+          <article class="agent-flow-card">
+            <header><span></span><h1 id="leo-title">展会营销创建</h1><div><button type="button" aria-label="重新生成"><i data-lucide="rotate-cw"></i></button></div></header>
+            <div class="agent-flow-body">
+              <ol class="step-anchor"><li class="active">搜索展会</li><li>展会信息</li><li>展会营销策略</li><li>拓展新客户</li><li>营销信模板</li></ol>
+              <div class="flow-content">
+                <p class="question-bubble">请告诉我展会名称</p>
+                <section class="form-bubble">
+                  <label>展会名称<input value="拉斯维加斯消费电子展" aria-label="展会名称" /></label>
+                  <div class="inline-actions"><button class="confirm-light" type="button"><i data-lucide="circle-check-big"></i>确认</button><button type="button"><i data-lucide="rotate-cw"></i>重试</button></div>
+                </section>
+                <p class="question-bubble wide">已为您搜索到拉斯维加斯消费电子展展位信息</p>
+                <section class="form-bubble">
+                  <label>展会名称<input value="拉斯维加斯消费电子展" aria-label="展会名称" /></label>
+                  <label>展会国家<input value="美国" aria-label="展会国家" /></label>
+                  <label>展会城市<input value="拉斯维加斯" aria-label="展会城市" /></label>
+                  <button type="button">确认</button>
+                </section>
+              </div>
+            </div>
+          </article>
+          <aside class="assistant-pane">
+            <header><h2>Zoe助手</h2><button type="button" aria-label="收起 Zoe 助手"><i data-lucide="panel-right-close"></i></button></header>
+            <div class="assistant-note">
+              <i data-lucide="circle-check-big"></i>
+              <div><strong>展会信息</strong><p>嗯，用户想了解拉斯维加斯消费电子展的展会信息，这是一个典型的信息收集类问题。<br><br>我计划从展会基本信息、核心亮点以及中国企业参与情况几个方面来组织回答。<br><br>信息比较充足，我准备用表格先呈现核心信息概览，然后分两大亮点详细展开。</p></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><i data-lucide="circle-check" aria-hidden="true"></i><span></span></div>
+    <script src="assets/lucide.min.js"></script>
+    <script src="js/data.js?v=customer-detail-3"></script>
+    <script src="js/shared.js?v=professional-static-4"></script>
+    <script src="js/lily.js?v=customer-detail-wendy-v11"></script>
+    <script src="js/route.js?v=wendy-v11-20260828-pages"></script>
+    <script src="js/ontology.js?v=buyer-strategy-1"></script>
+    <script src="js/ontology-strategy.js?v=buyer-strategy-1"></script>
+    <script src="js/keyword-validation.js?v=keyword-validation-history-1"></script>
+    <script src="js/wendy.js?v=professional-static-14"></script>
+    <script src="js/wendy-v11.js?v=wendy-v11-20260828-pages"></script>
+    <script src="js/john.js?v=john-create-flow-23"></script>
+    <script src="js/lucas.js?v=professional-static-4"></script>
+    <script src="js/main.js?v=john-create-flow-2"></script>
+  </body>
+</html>
